@@ -1,58 +1,82 @@
 # CookTime AI
 
-Prototipe penelitian klasifikasi kategori durasi resep Indonesia. Backend menggunakan tiga model asli. Model neural memakai checkpoint `E3_combined` seed 42. Dashboard menggunakan arsip hasil penelitian yang diverifikasi.
+**CookTime AI** adalah aplikasi web berbasis penelitian untuk mengklasifikasikan kategori durasi memasak resep makanan Indonesia berdasarkan teks bahan makanan dan instruksi memasak.
 
-## Menjalankan di Windows
+Aplikasi ini merupakan implementasi dari penelitian *"Multi-Class Cooking Time Classification of Indonesian Food Recipes Using BiLSTM and IndoBERT"* yang membandingkan pendekatan klasifikasi teks klasik, *deep learning* sekuensial, dan *transformer* berbahasa Indonesia.
 
-Gunakan PowerShell dari root proyek. Persiapkan Python 3.13 x64 dan Node.js 24. Virtual environment serta dependensi npm disimpan di proyek.
+---
 
-```powershell
-py -3.13 -m venv backend/.venv
-& backend/.venv/Scripts/python.exe -m pip install -r backend/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+## Kategori Durasi
+
+| Class ID | Kategori | Rentang Durasi |
+|---|---|---|
+| `0` | **Fast** | ≤ 30 menit |
+| `1` | **Medium** | > 30 hingga 60 menit |
+| `2` | **Slow** | > 60 menit |
+
+> **Catatan Ilmiah:** Prediksi memperkirakan kategori durasi berdasarkan metadata waktu pada dataset resep, bukan mengukur waktu memasak aktual di dapur secara langsung. Probabilitas keluaran tidak dikalibrasi sebagai tingkat keyakinan absolut.
+
+---
+
+## Model Penelitian
+
+Seluruh inferensi berjalan secara lokal di **CPU** menggunakan model yang telah dilatih dan dievaluasi sebelumnya (tanpa *generative AI API* dan tanpa training ulang saat aplikasi digunakan):
+
+1. **TF-IDF + Logistic Regression** — *baseline* leksikal klasik (`scikit-learn` + `joblib`).
+2. **BiLSTM** — jaringan saraf tiruan sekuensial dua arah (*checkpoint* `E3_combined`, seed `42`, `417.411` parameter, batas `351` token).
+3. **IndoBERT** — model *transformer* (`indobenchmark/indobert-base-p1`, *checkpoint* `E3_combined`, seed `42`, `124.443.651` parameter, batas `384` token, dijalankan dalam mode offline).
+
+---
+
+## Fitur Utama
+
+- **Beranda (`/`):** Pengenalan CookTime AI, ringkasan dataset penelitian secara langsung dari API, alur kerja, dan kategori durasi.
+- **Analisis Resep (`/analyze`):** Input bahan makanan dan instruksi memasak (dengan nama resep opsional yang tidak memengaruhi prediksi), pemilihan 1 model atau perbandingan 3 model sekaligus, distribusi probabilitas kelas, waktu inferensi CPU, notifikasi pemotongan token, serta peringatan ketidaksepakatan antarmodel.
+- **Hasil Penelitian (`/research`):** Dashboard evaluasi lengkap mencakup ringkasan dataset, performa model held-out test, metrik per kelas, *confusion matrix*, *ablation study* (`E1`–`E3`), *temporal robustness* (`E4`–`E6`), *prediction flip analysis*, 19 interval kepercayaan bootstrap `95%` (`2.000` iterasi), kesalahan ordinal, dan efisiensi komputasi.
+- **Metodologi (`/methodology`):** Dokumentasi protokol penelitian, pembagian grup (*group-aware splitting*), *preprocessing* `NFKC`, dan keterbatasan penelitian.
+
+---
+
+## Ringkasan Dataset
+
+- **Total Data:** `1.400` resep makanan Indonesia dalam `1.213` grup resep.
+- **Distribusi Kelas:** `Fast` (`499`), `Medium` (`741`), `Slow` (`160`).
+- **Partisi (*Group-Aware Split*):** Pelatihan (`991` resep), Validasi (`206` resep), Held-out Test (`203` resep).
+- **Temuan Statistik:** Seluruh `19` interval kepercayaan bootstrap berpasangan (`95%`) mencakup nol, sehingga tidak ada klaim keunggulan statistik mutlak maupun kesetaraan antarmodel.
+
+---
+
+## Teknologi yang Digunakan
+
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, React Router, Recharts, Lucide React, Sora Variable (`@fontsource-variable/sora`), GSAP, Motion (`motion/react`).
+- **Backend:** Python 3.13, FastAPI, Uvicorn, Pydantic, PyTorch (CPU), Hugging Face Transformers, Scikit-learn, Joblib, NumPy, SciPy.
+- **Arsitektur:** *Modular monolith*, REST API (`/api/v1/*`), inferensi CPU lokal, tanpa database dan tanpa autentikasi.
+
+---
+
+## Struktur Proyek
+
+```text
+.
+├── frontend/       # Aplikasi web React + TypeScript + Vite
+├── backend/        # REST API FastAPI & layanan inferensi model CPU
+├── scripts/        # Skrip persiapan aset, audit riset, dan validasi model
+└── outputs/        # Dokumentasi teknis, laporan QA, diagram, dan bukti riset
 ```
 
-Sesi pengujian menggunakan Python 3.13.16 yang diinstal dengan uv di `work/runtime/python`. Jika venv sudah tersedia, Anda bisa memakai interpreter tersebut langsung pada perintah berikut.
+---
 
-```powershell
-$source = 'C:/path/ke/folder/Publikasi'
-& backend/.venv/Scripts/python.exe scripts/prepare_assets.py --source $source
-$env:HF_HUB_OFFLINE = '1'
-$env:OMP_NUM_THREADS = '2'
-$env:MKL_NUM_THREADS = '2'
-& backend/.venv/Scripts/python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
-```
+## Menjalankan Secara Lokal
 
-`$source` berisi lima aset penelitian asli. Skrip memverifikasi manifest SHA-256 dan menyalin entri yang diperlukan ke `artifacts/`. Rute layanan dan OpenAPI tersedia di [health](http://127.0.0.1:8000/api/v1/health) dan [Swagger](http://127.0.0.1:8000/docs). `.env.example` mencatat konfigurasi yang dapat diekspor ke PowerShell bila perlu.
+1. **Backend (FastAPI di `http://127.0.0.1:8000`):**
+   ```powershell
+   $env:HF_HUB_OFFLINE = '1'
+   & backend/.venv/Scripts/python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+   ```
+   *(Pastikan aset model dan riset terverifikasi sudah tersedia di direktori `artifacts/` atau `artifacts/runtime/`.)*
 
-Jika tujuan ekstraksi lama memiliki izin yang tidak dapat dibaca proses API, gunakan `--target artifacts/runtime` dan set `MODEL_DIR=artifacts/runtime/models`, `DATASET_DIR=artifacts/runtime/dataset`, dan `RESEARCH_DIR=artifacts/runtime/research` melalui environment PowerShell. Direktori baru mewarisi izin workspace.
-
-## Frontend
-
-```powershell
-npm.cmd --prefix frontend ci
-npm.cmd --prefix frontend run dev
-```
-
-Vite meneruskan `/api` ke backend lokal. Set `COOKTIME_BACKEND_URL` sebelum menjalankan Vite jika port backend berbeda. Pada sesi verifikasi, frontend tersedia di [127.0.0.1:5174](http://127.0.0.1:5174/) dan backend di [127.0.0.1:8012](http://127.0.0.1:8012/docs).
-
-## Tes backend
-
-```powershell
-$env:PYTHONPATH = 'backend'
-& backend/.venv/Scripts/python.exe -m pytest -q backend/tests
-& backend/.venv/Scripts/python.exe -m ruff check backend/app backend/tests scripts
-```
-
-## Tes frontend dan integrasi
-
-```powershell
-npm.cmd --prefix frontend test
-npm.cmd --prefix frontend run lint
-npm.cmd --prefix frontend run build
-$env:COOKTIME_FRONTEND_URL = 'http://127.0.0.1:5174'
-npm.cmd --prefix frontend run test:e2e
-```
-
-Playwright memakai Microsoft Edge yang sudah terpasang. Set `COOKTIME_BROWSER_CHANNEL=chrome` jika menggunakan Chrome. Skenario inferensi E2E memerlukan kedua layanan berjalan dan aset asli tersedia.
-
-Panduan teknis tersedia pada [Model Integration](outputs/docs/MODEL_INTEGRATION.md), [API Contract](outputs/docs/API_CONTRACT.md), dan [Data Mapping](outputs/docs/DATA_MAPPING.md). Prediksi mengacu pada kategori durasi metadata dan keluaran ditampilkan sebagai probabilitas kelas.
+2. **Frontend (Vite di `http://127.0.0.1:5173`):**
+   ```powershell
+   npm.cmd --prefix frontend ci
+   npm.cmd --prefix frontend run dev
+   ```
