@@ -1,0 +1,195 @@
+{
+  "version": "1.1",
+  "identity": "Burgundy Maroon",
+  "color": {
+    "brand": {
+      "primary-950": "#4A101D",
+      "primary-700": "#722F37",
+      "primary-500": "#923D4C",
+      "primary-100": "#EAD5D8",
+      "background": "#FAF7F2",
+      "surface": "#FFFFFF",
+      "text-primary": "#262124",
+      "text-secondary": "#74686B",
+      "border": "#E4DBD8",
+      "accent": "#B9975B",
+      "danger": "#B42318"
+    },
+    "semantic": {
+      "border-control": "#8B7C80",
+      "accent-ink": "#765A2B",
+      "focus-ring": "#722F37",
+      "error-surface": "#FCEBE8",
+      "probability-track": "#F3EBE8"
+    },
+    "classification": {
+      "fast": {
+        "id": 0,
+        "label": "Fast",
+        "ink": "#4B647D",
+        "surface": "#E7EEF4"
+      },
+      "medium": {
+        "id": 1,
+        "label": "Medium",
+        "ink": "#76551F",
+        "surface": "#F4E6C9"
+      },
+      "slow": {
+        "id": 2,
+        "label": "Slow",
+        "ink": "#722F37",
+        "surface": "#EAD5D8"
+      }
+    },
+    "researchModels": {
+      "tfidf-lr": {
+        "label": "TF-IDF + LR",
+        "fill": "#52525B"
+      },
+      "bilstm": {
+        "label": "BiLSTM",
+        "fill": "#52749C"
+      },
+      "indobert": {
+        "label": "IndoBERT",
+        "fill": "#722F37"
+      },
+      "text-length-lr": {
+        "label": "Text Length + LR",
+        "fill": "#B9975B",
+        "outline": "#59401D"
+      },
+      "majority-classifier": {
+        "label": "Majority Classifier",
+        "fill": "#A39A9C",
+        "outline": "#50484B"
+      }
+    },
+    "confusionMatrix": {
+      "low": {
+        "fill": "#F7EDF0",
+        "ink": "#262124"
+      },
+      "mid": {
+        "fill": "#D5A3AB",
+        "ink": "#262124"
+      },
+      "high": {
+        "fill": "#722F37",
+        "ink": "#FFFFFF"
+      }
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "Fraunces",
+      "fallback": [
+        "Georgia",
+        "serif"
+      ]
+    },
+    "interface": {
+      "family": "Manrope",
+      "fallback": [
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "scalePx": {
+      "hero": {
+        "desktop": [
+          56,
+          64
+        ],
+        "mobile": [
+          36,
+          42
+        ]
+      },
+      "page": {
+        "desktop": [
+          36,
+          40
+        ],
+        "mobile": [
+          28,
+          32
+        ]
+      },
+      "section": {
+        "desktop": [
+          24,
+          28
+        ],
+        "mobile": [
+          22,
+          24
+        ]
+      },
+      "body": 16,
+      "formLabel": 14,
+      "supporting": [
+        13,
+        14
+      ],
+      "researchTable": [
+        13,
+        14
+      ]
+    },
+    "numericStyle": "tabular-nums"
+  },
+  "spacingPx": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    40,
+    48,
+    64,
+    80,
+    96
+  ],
+  "radiusPx": {
+    "input": [
+      6,
+      8
+    ],
+    "button": [
+      6,
+      8
+    ],
+    "panel": [
+      8,
+      12
+    ]
+  },
+  "layout": {
+    "contentMaxPx": 1280,
+    "desktopGutterPx": [
+      32,
+      48
+    ],
+    "mobileGutterPx": [
+      16,
+      20
+    ],
+    "reviewViewportPx": [
+      360,
+      390,
+      768,
+      1024,
+      1440
+    ]
+  },
+  "motion": {
+    "hoverMs": [
+      150,
+      200
+    ],
+    "reducedMotion": true
+  }
+}
