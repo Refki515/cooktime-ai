@@ -1,0 +1,20 @@
+
+Running 12 tests using 1 worker
+
+(node:1768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 ..\..\..\frontend\e2e\cooktime.spec.ts:19:1 › navigation, mobile menu, and not found (4.8s)
+  ok  2 ..\..\..\frontend\e2e\cooktime.spec.ts:44:1 › real prediction, probabilities, single-model input, length and reset (5.8s)
+  ok  3 ..\..\..\frontend\e2e\cooktime.spec.ts:104:1 › recipe display name does not change real prediction (62ms)
+  ok  4 ..\..\..\frontend\e2e\cooktime.spec.ts:119:1 › renders model disagreement from real predictions (1.5s)
+  ok  5 ..\..\..\frontend\e2e\cooktime.spec.ts:145:1 › network failure and duplicate submission (1.8s)
+  ok  6 ..\..\..\frontend\e2e\cooktime.spec.ts:162:1 › research uses all real sections and methodology loads (3.5s)
+  ok  7 ..\..\..\frontend\e2e\cooktime.spec.ts:193:3 › four routes and no page overflow at width 360 (3.4s)
+  ok  8 ..\..\..\frontend\e2e\cooktime.spec.ts:193:3 › four routes and no page overflow at width 390 (3.6s)
+  ok  9 ..\..\..\frontend\e2e\cooktime.spec.ts:193:3 › four routes and no page overflow at width 768 (3.2s)
+  ok 10 ..\..\..\frontend\e2e\cooktime.spec.ts:193:3 › four routes and no page overflow at width 1024 (3.3s)
+  ok 11 ..\..\..\frontend\e2e\cooktime.spec.ts:193:3 › four routes and no page overflow at width 1440 (3.7s)
+  ok 12 ..\..\..\frontend\e2e\cooktime.spec.ts:206:1 › keyboard, focus and automated WCAG rules (9.0s)
+
+  12 passed (47.5s)
+EXIT_CODE=0

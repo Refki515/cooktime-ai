@@ -1,0 +1,16 @@
+01-landing-page.png 2880×2000
+02-recipe-analyzer.png 2880×2000
+03-tiga-prediksi-model.png 1136×1824
+04-model-disagreement.png 1136×1990
+05-dashboard-penelitian.png 2880×2000
+06-perbandingan-performa.png 1966×1158
+07-confusion-matrix.png 964×1338
+08-ablation-study.png 964×1546
+09-temporal-robustness.png 964×1830
+10-bootstrap-intervals.png 1966×2824
+11-computational-efficiency.png 1966×1452
+12-methodology.png 2880×2000
+13-mobile-responsive.png 708×1350
+Tangkapan layar: 13 | kombinasi rute dan viewport: 24 | error console: 1
+Temuan Axe: /=0, /analyze=1, /research=0, /methodology=0
+EXIT_CODE=0

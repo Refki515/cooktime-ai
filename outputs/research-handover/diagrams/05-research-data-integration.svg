@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="883" viewBox="0 0 1160 883" role="img" aria-labelledby="title desc">
+  <title id="title">Integrasi data penelitian</title>
+  <desc id="desc">Arsip dataset dan hasil riset menjadi sumber agregat. Kode sumber memeriksa entri saat request, sementara paket Windows memakai snapshot hasil pemeriksaan saat build. API menyajikan data agregat dan provenance kepada halaman terkait.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#3b5d5b"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="883" fill="#ffffff"/>
+  <g font-family="Aptos, Segoe UI, Arial, sans-serif">
+    <line x1="44" y1="86" x2="1116" y2="86" stroke="#9aaea7" stroke-width="1.4"/>
+    <text x="44" y="60" font-size="35" font-weight="700" text-anchor="start" fill="#14282b">Integrasi data penelitian</text>
+  <path d="M299 241 L299 295 L580 295 L580 324" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M860 264 L860 295 L580 295 L580 324" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M580 423 L580 458 L300 458 L300 492" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M580 423 L580 458 L860 458 L860 492" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M300 610 L300 644 L580 644 L580 672" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M860 610 L860 644 L580 644 L580 672" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M580 771 L580 798" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <g data-box="dataset" data-bounds="44,126,511,113">
+    <rect x="44" y="126" width="511" height="113" rx="6" fill="#fbf4e4" stroke="#76623e" stroke-width="1.5"/>
+    <text x="299.5" y="168.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">CookTime_Dataset_v1.0.zip</text>
+    <text x="299.5" y="195.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">research_config.json dan split_manifest.csv</text>
+    <text x="299.5" y="218.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Ringkasan label, split dan grup resep</text>
+  </g>
+  <g data-box="results" data-bounds="605,126,511,136">
+    <rect x="605" y="126" width="511" height="136" rx="6" fill="#fbf4e4" stroke="#76623e" stroke-width="1.5"/>
+    <text x="860.5" y="168.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">CookTime_Final_Research_Results.zip</text>
+    <text x="860.5" y="195.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">final_testing/final_test_summary.csv · held-out</text>
+    <text x="860.5" y="218.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">advanced_experiments/ablation_comparison.csv · validasi</text>
+    <text x="860.5" y="241.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Agregat statistik, protokol dan benchmark</text>
+  </g>
+  <g data-box="prepare" data-bounds="329,328,502,93">
+    <rect x="329" y="328" width="502" height="93" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="580" y="372" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Persiapan aset lokal</text>
+    <text x="580" y="399" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Cek isi ZIP dan SHA-256, lalu ekstrak entri terpilih</text>
+  </g>
+  <g data-box="source" data-bounds="44,496,511,112">
+    <rect x="44" y="496" width="511" height="112" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="299.5" y="538" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Lingkungan proyek sumber</text>
+    <text x="299.5" y="565" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">ResearchData memilih entri dan memeriksa SHA-256</text>
+    <text x="299.5" y="588" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Validasi skema, cakupan dan nilai per request</text>
+  </g>
+  <g data-box="windows" data-bounds="605,496,511,112">
+    <rect x="605" y="496" width="511" height="112" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="860.5" y="538" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Paket Windows</text>
+    <text x="860.5" y="565" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Build memanggil ResearchData untuk membuat research.json</text>
+    <text x="860.5" y="588" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">ResearchSnapshot memuat agregat saat startup</text>
+  </g>
+  <g data-box="api" data-bounds="302,676,556,93">
+    <rect x="302" y="676" width="556" height="93" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="580" y="708.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">GET /api/v1/research/{section}</text>
+    <text x="580" y="735.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Data agregat dan metadata provenance</text>
+    <text x="580" y="758.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Entri sumber, split, scope, n, agregasi dan satuan</text>
+  </g>
+  <g data-box="ui" data-bounds="302,802,556,47">
+    <rect x="302" y="802" width="556" height="47" rx="6" fill="#f5f7f6" stroke="#516664" stroke-width="1.5"/>
+    <text x="580" y="834.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Beranda, Hasil Penelitian dan Metodologi</text>
+    
+  </g>
+  <line x1="44" y1="865" x2="1116" y2="865" stroke="#9aaea7" stroke-width="1.2"/>
+  
+  </g>
+</svg>

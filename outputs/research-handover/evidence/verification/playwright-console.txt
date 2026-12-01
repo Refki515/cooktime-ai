@@ -1,0 +1,314 @@
+
+Running 12 tests using 1 worker
+
+(node:3056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 ..\..\..\frontend\e2e\cooktime.spec.ts:18:1 › navigation, mobile menu, and not found (10.6s)
+(node:29228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 ..\..\..\frontend\e2e\cooktime.spec.ts:36:1 › real prediction, probabilities, single-model input, length and reset (5.0s)
+  ok  3 ..\..\..\frontend\e2e\cooktime.spec.ts:96:1 › recipe display name does not change real prediction (111ms)
+  ok  4 ..\..\..\frontend\e2e\cooktime.spec.ts:111:1 › renders model disagreement from real predictions (2.6s)
+  ok  5 ..\..\..\frontend\e2e\cooktime.spec.ts:137:1 › network failure and duplicate submission (5.9s)
+  ok  6 ..\..\..\frontend\e2e\cooktime.spec.ts:154:1 › research uses all real sections and methodology loads (17.6s)
+  x   7 ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 360 (6.9s)
+(node:27244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   8 ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 390 (7.3s)
+(node:25300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 768 (9.1s)
+(node:22300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 1024 (9.0s)
+(node:29124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  11 ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 1440 (21.6s)
+(node:9540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  12 ..\..\..\frontend\e2e\cooktime.spec.ts:198:1 › keyboard, focus and automated WCAG rules (7.7s)
+
+
+  1) ..\..\..\frontend\e2e\cooktime.spec.ts:18:1 › navigation, mobile menu, and not found ──────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('heading', { level: 1 })
+    Expected pattern: /Kenali durasi/
+    Received string:  "KenaliDurasiMemasak."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { level: 1 })
+        8 × locator resolved to <h1 class="gsap-hero-item">…</h1>
+          - unexpected value "KenaliDurasiMemasak."
+
+
+      18 | test('navigation, mobile menu, and not found', async ({page}) => {
+      19 |   await page.goto('/')
+    > 20 |   await expect(page.getByRole('heading', {level:1})).toHaveText(routes[0].title)
+         |                                                      ^
+      21 |   await page.getByRole('link',{name:'Analisis resep',exact:true}).last().click()
+      22 |   await expect(page).toHaveURL(/\/analyze$/)
+      23 |   await page.getByRole('navigation',{name:'Navigasi utama'}).getByText('Hasil Penelitian').click()
+        at <workspace>\frontend\e2e\cooktime.spec.ts:20:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-artifacts\cooktime-navigation-mobile-menu-and-not-found\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-artifacts\cooktime-navigation-mobile-menu-and-not-found\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-artifacts\cooktime-navigation-mobile-menu-and-not-found\trace.zip
+    Usage:
+
+        npx playwright show-trace test-artifacts\cooktime-navigation-mobile-menu-and-not-found\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 360 ──
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('heading', { level: 1 })
+    Expected pattern: /Kenali durasi/
+    Received string:  "KenaliDurasiMemasak."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { level: 1 })
+        14 × locator resolved to <h1 class="gsap-hero-item">…</h1>
+           - unexpected value "KenaliDurasiMemasak."
+
+
+      187 |     for (const route of routes) {
+      188 |       await page.goto(route.path)
+    > 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)
+          |                                                         ^
+      190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})
+      191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
+      192 |       expect(overflow, route.path).toBe(false)
+        at <workspace>\frontend\e2e\cooktime.spec.ts:189:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-360\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-360\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-360\trace.zip
+    Usage:
+
+        npx playwright show-trace test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-360\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 390 ──
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('heading', { level: 1 })
+    Expected pattern: /Kenali durasi/
+    Received string:  "KenaliDurasiMemasak."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { level: 1 })
+        13 × locator resolved to <h1 class="gsap-hero-item">…</h1>
+           - unexpected value "KenaliDurasiMemasak."
+
+
+      187 |     for (const route of routes) {
+      188 |       await page.goto(route.path)
+    > 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)
+          |                                                         ^
+      190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})
+      191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
+      192 |       expect(overflow, route.path).toBe(false)
+        at <workspace>\frontend\e2e\cooktime.spec.ts:189:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-390\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-390\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-390\trace.zip
+    Usage:
+
+        npx playwright show-trace test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 768 ──
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('heading', { level: 1 })
+    Expected pattern: /Kenali durasi/
+    Received string:  "KenaliDurasiMemasak."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { level: 1 })
+        14 × locator resolved to <h1 class="gsap-hero-item">…</h1>
+           - unexpected value "KenaliDurasiMemasak."
+
+
+      187 |     for (const route of routes) {
+      188 |       await page.goto(route.path)
+    > 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)
+          |                                                         ^
+      190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})
+      191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
+      192 |       expect(overflow, route.path).toBe(false)
+        at <workspace>\frontend\e2e\cooktime.spec.ts:189:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-768\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-768\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-768\trace.zip
+    Usage:
+
+        npx playwright show-trace test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 1024 ─
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('heading', { level: 1 })
+    Expected pattern: /Kenali durasi/
+    Received string:  "KenaliDurasiMemasak."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { level: 1 })
+        13 × locator resolved to <h1 class="gsap-hero-item">…</h1>
+           - unexpected value "KenaliDurasiMemasak."
+
+
+      187 |     for (const route of routes) {
+      188 |       await page.goto(route.path)
+    > 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)
+          |                                                         ^
+      190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})
+      191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
+      192 |       expect(overflow, route.path).toBe(false)
+        at <workspace>\frontend\e2e\cooktime.spec.ts:189:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-1024\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-1024\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-1024\trace.zip
+    Usage:
+
+        npx playwright show-trace test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-1024\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 1440 ─
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('heading', { level: 1 })
+    Expected pattern: /Kenali durasi/
+    Received string:  "KenaliDurasiMemasak."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { level: 1 })
+        13 × locator resolved to <h1 class="gsap-hero-item">…</h1>
+           - unexpected value "KenaliDurasiMemasak."
+
+
+      187 |     for (const route of routes) {
+      188 |       await page.goto(route.path)
+    > 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)
+          |                                                         ^
+      190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})
+      191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
+      192 |       expect(overflow, route.path).toBe(false)
+        at <workspace>\frontend\e2e\cooktime.spec.ts:189:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-1440\trace.zip
+    Usage:
+
+        npx playwright show-trace test-artifacts\cooktime-four-routes-and-no-page-overflow-at-width-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) ..\..\..\frontend\e2e\cooktime.spec.ts:198:1 › keyboard, focus and automated WCAG rules ───────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('heading', { level: 1 })
+    Expected pattern: /Kenali durasi/
+    Received string:  "KenaliDurasiMemasak."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { level: 1 })
+        14 × locator resolved to <h1 class="gsap-hero-item">…</h1>
+           - unexpected value "KenaliDurasiMemasak."
+
+
+      209 |   for (const route of routes) {
+      210 |     await page.goto(route.path)
+    > 211 |     await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)
+          |                                                       ^
+      212 |     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()
+      213 |     expect(results.violations.map(({id,nodes}) => ({id,targets:nodes.map(({target}) => target)})), route.path).toEqual([])
+      214 |   }
+        at <workspace>\frontend\e2e\cooktime.spec.ts:211:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-artifacts\cooktime-keyboard-focus-and-automated-WCAG-rules\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-artifacts\cooktime-keyboard-focus-and-automated-WCAG-rules\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-artifacts\cooktime-keyboard-focus-and-automated-WCAG-rules\trace.zip
+    Usage:
+
+        npx playwright show-trace test-artifacts\cooktime-keyboard-focus-and-automated-WCAG-rules\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7 failed
+    ..\..\..\frontend\e2e\cooktime.spec.ts:18:1 › navigation, mobile menu, and not found ───────────
+    ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 360 ───
+    ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 390 ───
+    ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 768 ───
+    ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 1024 ──
+    ..\..\..\frontend\e2e\cooktime.spec.ts:185:3 › four routes and no page overflow at width 1440 ──
+    ..\..\..\frontend\e2e\cooktime.spec.ts:198:1 › keyboard, focus and automated WCAG rules ────────
+  5 passed (4.6m)
+EXIT_CODE=1

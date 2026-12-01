@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="795" viewBox="0 0 1160 795" role="img" aria-labelledby="title desc">
+  <title id="title">Komunikasi frontend dan backend</title>
+  <desc id="desc">Analyzer membaca metadata model lalu mengirim JSON prediksi. FastAPI menjalankan registry hanya sesudah validasi dan mengembalikan hasil berhasil, hasil sebagian berhasil, atau galat HTTP yang disanitasi.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#3b5d5b"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="795" fill="#ffffff"/>
+  <g font-family="Aptos, Segoe UI, Arial, sans-serif">
+    <line x1="44" y1="86" x2="1116" y2="86" stroke="#9aaea7" stroke-width="1.4"/>
+    <text x="44" y="60" font-size="35" font-weight="700" text-anchor="start" fill="#14282b">Komunikasi frontend dan backend</text>
+<line x1="165" y1="190" x2="165" y2="696" stroke="#9aaea7" stroke-width="1.3" stroke-dasharray="5 5"/>
+<g data-box="client" data-bounds="48,128,234,62">
+    <rect x="48" y="128" width="234" height="62" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="165" y="168" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Analyzer / klien API</text>
+    
+  </g>
+<line x1="442" y1="190" x2="442" y2="696" stroke="#9aaea7" stroke-width="1.3" stroke-dasharray="5 5"/>
+<g data-box="local" data-bounds="325,128,234,62">
+    <rect x="325" y="128" width="234" height="62" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="442" y="168" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Rute HTTP lokal</text>
+    
+  </g>
+<line x1="711" y1="190" x2="711" y2="696" stroke="#9aaea7" stroke-width="1.3" stroke-dasharray="5 5"/>
+<g data-box="api" data-bounds="594,128,234,62">
+    <rect x="594" y="128" width="234" height="62" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="711" y="168" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">FastAPI</text>
+    
+  </g>
+<line x1="980" y1="190" x2="980" y2="696" stroke="#9aaea7" stroke-width="1.3" stroke-dasharray="5 5"/>
+<g data-box="registry" data-bounds="863,128,234,62">
+    <rect x="863" y="128" width="234" height="62" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="980" y="168" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Registry model CPU</text>
+    
+  </g>
+<path d="M168 231 L439 231" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+<text x="303.5" y="222" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">GET /api/v1/models</text>
+<path d="M445 275 L708 275" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+<text x="576.5" y="266" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Teruskan GET metadata</text>
+<path d="M708 319 L445 319" fill="none" stroke="#3b5d5b" stroke-width="1.65" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="576.5" y="310" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">200 · metadata dan status</text>
+<path d="M439 363 L168 363" fill="none" stroke="#3b5d5b" stroke-width="1.65" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="303.5" y="354" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Tampilkan status kesiapan</text>
+<path d="M168 434 L439 434" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+<text x="303.5" y="425" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">POST /api/v1/predict</text>
+<path d="M445 478 L708 478" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+<text x="576.5" y="469" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">JSON resep dan ID model</text>
+<path d="M714 522 L977 522" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+<text x="845.5" y="513" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Inferensi setelah validasi</text>
+<path d="M977 566 L714 566" fill="none" stroke="#3b5d5b" stroke-width="1.65" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="845.5" y="557" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Hasil per model atau slot sibuk</text>
+<path d="M708 610 L445 610" fill="none" stroke="#3b5d5b" stroke-width="1.65" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="576.5" y="601" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">200 atau galat HTTP</text>
+<path d="M439 654 L168 654" fill="none" stroke="#3b5d5b" stroke-width="1.65" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="303.5" y="645" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">JSON sukses, parsial, atau galat</text>
+<line x1="44" y1="720" x2="1116" y2="720" stroke="#9aaea7" stroke-width="1.2"/>
+  <text x="44" y="747" font-size="16" font-weight="400" text-anchor="start" fill="#34494b">Rute lokal memakai proxy Vite saat pengembangan. Paket Windows mengarahkan request same-origin langsung ke FastAPI.</text>
+  <text x="44" y="770" font-size="16" font-weight="400" text-anchor="start" fill="#34494b">Galat prediksi yang ditangani meliputi 400, 413, 422, 429, 500 dan 503. Respons menyertakan X-Request-ID.</text>
+  </g>
+</svg>

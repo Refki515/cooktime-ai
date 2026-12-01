@@ -1,0 +1,4 @@
+Judul DOM dan nama aksesibel cocok. Favicon HTTP 200 dengan tiga ukuran; aset build identik.
+no-preference {"entry":{"frames":28,"min_opacity":1,"max_translation_y_px":10},"results":{"frames":43,"min_opacity":1,"max_translation_y_px":12},"contrast":[0,0]}
+reduce {"entry":{"frames":34,"min_opacity":1,"max_translation_y_px":0},"results":{"frames":43,"min_opacity":1,"max_translation_y_px":0},"contrast":[0,0]}
+EXIT_CODE=0

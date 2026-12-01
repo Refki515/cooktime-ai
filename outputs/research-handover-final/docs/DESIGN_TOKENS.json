@@ -1,0 +1,122 @@
+{
+  "source": "Implementasi lokal, 29 November 2026",
+  "identity": "Burgundy Maroon",
+  "color": {
+    "brand": {
+      "primary-950": "#4A101D",
+      "primary-700": "#722F37",
+      "primary-500": "#923D4C",
+      "primary-100": "#EAD5D8",
+      "background": "#FAF7F2",
+      "surface": "#FFFFFF",
+      "text-primary": "#262124",
+      "text-secondary": "#74686B",
+      "border": "#E4DBD8",
+      "accent": "#B9975B",
+      "danger": "#B42318"
+    },
+    "semantic": {
+      "border-control": "#8B7C80",
+      "accent-ink": "#765A2B",
+      "focus-ring": "#722F37",
+      "error-surface": "#FCEBE8",
+      "probability-track": "#F3EBE8"
+    },
+    "classification": {
+      "fast": {
+        "id": 0,
+        "label": "Fast",
+        "ink": "#4B647D",
+        "surface": "#E7EEF4"
+      },
+      "medium": {
+        "id": 1,
+        "label": "Medium",
+        "ink": "#76551F",
+        "surface": "#F4E6C9"
+      },
+      "slow": {
+        "id": 2,
+        "label": "Slow",
+        "ink": "#722F37",
+        "surface": "#EAD5D8"
+      }
+    },
+    "researchModels": {
+      "tfidf-lr": {
+        "label": "TF-IDF + LR",
+        "fill": "#52525B"
+      },
+      "bilstm": {
+        "label": "BiLSTM",
+        "fill": "#52749C"
+      },
+      "indobert": {
+        "label": "IndoBERT",
+        "fill": "#722F37"
+      },
+      "text-length-lr": {
+        "label": "Text Length + LR",
+        "fill": "#B9975B",
+        "outline": "#59401D"
+      },
+      "majority-classifier": {
+        "label": "Majority Classifier",
+        "fill": "#A39A9C",
+        "outline": "#50484B"
+      }
+    },
+    "confusionMatrix": {
+      "low": {
+        "fill": "#F7EDF0",
+        "ink": "#262124"
+      },
+      "mid": {
+        "fill": "#D5A3AB",
+        "ink": "#262124"
+      },
+      "high": {
+        "fill": "#722F37",
+        "ink": "#FFFFFF"
+      }
+    }
+  },
+  "typography": {
+    "family": [
+      "Sora Variable",
+      "Sora",
+      "system-ui",
+      "sans-serif"
+    ],
+    "package": "@fontsource-variable/sora",
+    "version": "5.3.0",
+    "basePx": 16.5,
+    "heroH1": "clamp(2.45rem, 5.3vw, 4.3rem)",
+    "pageIntroH1": "clamp(2.2rem, 4.25vw, 3.2rem)",
+    "researchIntroH1": "clamp(2rem, 4.2vw, 2.5rem)",
+    "lede": "clamp(1.06rem, 1.7vw, 1.24rem)",
+    "researchParagraphRem": 0.9375,
+    "researchTableRem": 0.875,
+    "numericStyle": "tabular-nums"
+  },
+  "layout": {
+    "contentMaxPx": 1240,
+    "gutterDefaultPx": 40,
+    "gutterUpTo1000Px": 28,
+    "gutterUpTo760Px": 18,
+    "mobileMenuMaxWidthPx": 760,
+    "inputMinHeightPx": 44,
+    "modelSelectHeightPx": 44,
+    "formControlRadiusPx": 7,
+    "analyzerPanelRadiusPx": 10
+  },
+  "motion": {
+    "gsap": "3.15.1",
+    "motion": "14.14.0",
+    "motionReactRouteSeconds": 0.25,
+    "sharedGsapRevealSeconds": 0.55,
+    "ctaColorTransitionMs": 160,
+    "gsapRequiredPreference": "prefers-reduced-motion: no-preference",
+    "motionConfigReducedMotion": "user"
+  }
+}

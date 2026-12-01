@@ -1,0 +1,8 @@
+Analisis Resep /analyze
+Hasil Penelitian /research
+Metodologi /methodology
+Beranda /
+Fallback untuk rute tidak dikenal tampil.
+CORS http://127.0.0.1:5173 HTTP 200 allow-origin=true
+CORS https://outside.example HTTP 400 allow-origin=false
+EXIT_CODE=0

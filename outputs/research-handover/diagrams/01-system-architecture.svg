@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="715" viewBox="0 0 1160 715" role="img" aria-labelledby="title desc">
+  <title id="title">Arsitektur sistem CookTime AI</title>
+  <desc id="desc">Aplikasi browser mengakses FastAPI. Layanan prediksi memakai registry model CPU dan artefak lokal, sedangkan layanan data riset menyajikan agregat melalui jalur terpisah.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#3b5d5b"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="715" fill="#ffffff"/>
+  <g font-family="Aptos, Segoe UI, Arial, sans-serif">
+    <line x1="44" y1="86" x2="1116" y2="86" stroke="#9aaea7" stroke-width="1.4"/>
+    <text x="44" y="60" font-size="35" font-weight="700" text-anchor="start" fill="#14282b">Arsitektur sistem CookTime AI</text>
+  <path d="M444 184 L676 184" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M890 244 L890 293 L209 293 L209 337" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M890 244 L890 293 L580 293 L580 337" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M890 244 L890 293 L951 293 L951 337" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M209 454 L209 509" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M580 454 L580 509" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <g data-box="browser" data-bounds="44,129,398,113">
+    <rect x="44" y="129" width="398" height="113" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="243" y="171.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Aplikasi browser</text>
+    <text x="243" y="198.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">React, TypeScript, React Router dan Vite</text>
+    <text x="243" y="221.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Tailwind CSS, Recharts, Sora, GSAP dan Motion</text>
+  </g>
+  <g data-box="api" data-bounds="681,129,435,113">
+    <rect x="681" y="129" width="435" height="113" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="898.5" y="171.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">FastAPI dan Uvicorn</text>
+    <text x="898.5" y="198.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">API JSON /api/v1 dengan Pydantic</text>
+    <text x="898.5" y="221.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Satu proses lokal pada antarmuka loopback</text>
+  </g>
+  <g data-box="compute" data-bounds="44,341,330,111">
+    <rect x="44" y="341" width="330" height="111" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="209" y="382.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Prediksi resep</text>
+    <text x="209" y="409.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Validasi dan preprocessing E3</text>
+    <text x="209" y="432.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Registry lazy dengan satu slot CPU</text>
+  </g>
+  <g data-box="research" data-bounds="415,341,330,111">
+    <rect x="415" y="341" width="330" height="111" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="580" y="382.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Layanan agregat riset</text>
+    <text x="580" y="409.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">ResearchData pada proyek sumber</text>
+    <text x="580" y="432.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">ResearchSnapshot pada paket Windows</text>
+  </g>
+  <g data-box="metadata" data-bounds="786,341,330,111">
+    <rect x="786" y="341" width="330" height="111" rx="6" fill="#f5f7f6" stroke="#516664" stroke-width="1.5"/>
+    <text x="951" y="382.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Health dan metadata model</text>
+    <text x="951" y="409.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">GET /health dan GET /models</text>
+    <text x="951" y="432.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Melaporkan status tanpa memuat model</text>
+  </g>
+  <g data-box="weights" data-bounds="44,513,330,111">
+    <rect x="44" y="513" width="330" height="111" rx="6" fill="#fbf4e4" stroke="#76623e" stroke-width="1.5"/>
+    <text x="209" y="554.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Artefak model lokal</text>
+    <text x="209" y="581.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">TF-IDF + LR, BiLSTM dan IndoBERT</text>
+    <text x="209" y="604.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Hash SHA-256 diverifikasi sebelum load</text>
+  </g>
+  <g data-box="data" data-bounds="415,513,330,111">
+    <rect x="415" y="513" width="330" height="111" rx="6" fill="#fbf4e4" stroke="#76623e" stroke-width="1.5"/>
+    <text x="580" y="554.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Sumber agregat lokal</text>
+    <text x="580" y="581.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">CSV/JSON terverifikasi pada proyek</text>
+    <text x="580" y="604.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Snapshot JSON pada paket Windows</text>
+  </g>
+  <text x="561" y="168" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">REST JSON</text>
+  <text x="271" y="282" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">POST /predict</text>
+  <text x="652" y="282" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">GET /research/*</text>
+  <line x1="44" y1="674" x2="1116" y2="674" stroke="#9aaea7" stroke-width="1.2"/>
+  <text x="44" y="701" font-size="16" font-weight="400" text-anchor="start" fill="#34494b">Pengembangan memakai proxy Vite :5173 → FastAPI :8000. Paket Windows menyajikan aset dan API dari origin lokal yang sama.</text>
+  </g>
+</svg>

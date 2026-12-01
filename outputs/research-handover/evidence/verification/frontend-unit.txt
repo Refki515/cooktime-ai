@@ -1,0 +1,14 @@
+
+> cooktime-ai@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <workspace>/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  12:23:19
+   Duration  13.29s (environment 54%, import 38%, tests 5%, transform 2%, worker 1%)
+
+EXIT_CODE=0

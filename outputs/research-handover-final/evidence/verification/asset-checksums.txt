@@ -1,0 +1,4 @@
+CookTime_Software_Model_Bundle.zip: 13 SHA-256 hashes verified
+CookTime_Dataset_v1.0.zip: 8 SHA-256 hashes verified
+CookTime_Final_Research_Results.zip: 53 SHA-256 hashes verified
+EXIT_CODE=0

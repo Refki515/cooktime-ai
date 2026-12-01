@@ -1,0 +1,63 @@
+{
+  "recorded_at": "2026-11-29T13:20:16+07:00",
+  "system": "Windows-11-10.0.26200-SP0",
+  "architecture": "AMD64",
+  "processor": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "physical_ram_gib": 15.8,
+  "device_for_inference": "cpu",
+  "python": "3.13.16",
+  "python_packages": {
+    "fastapi": "0.135.1",
+    "uvicorn": "0.41.0",
+    "pydantic": "2.12.5",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0",
+    "pytest": "9.0.3",
+    "httpx": "0.28.1",
+    "ruff": "0.15.7"
+  },
+  "node": "v24.21.0",
+  "npm": "11.19.0",
+  "frontend_lock_versions": {
+    "dependencies": {
+      "@fontsource-variable/fraunces": "5.3.0",
+      "@fontsource-variable/manrope": "5.3.0",
+      "@fontsource-variable/sora": "5.3.0",
+      "gsap": "3.15.1",
+      "lucide-react": "1.83.0",
+      "motion": "14.14.0",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "react-router-dom": "7.18.7",
+      "recharts": "3.11.2"
+    },
+    "devDependencies": {
+      "@axe-core/playwright": "4.14.1",
+      "@playwright/test": "1.65.1",
+      "@tailwindcss/vite": "4.3.5",
+      "@testing-library/react": "16.3.3",
+      "@testing-library/user-event": "14.6.13",
+      "@types/node": "24.10.1",
+      "@types/react": "19.3.3",
+      "@types/react-dom": "19.3.0",
+      "@vitejs/plugin-react": "6.3.0",
+      "eslint": "10.16.0",
+      "jsdom": "31.0.1",
+      "tailwindcss": "4.3.5",
+      "typescript": "5.9.3",
+      "typescript-eslint": "8.74.0",
+      "vite": "8.4.0",
+      "vitest": "5.1.2"
+    }
+  },
+  "frontend_served_at": "http://127.0.0.1:5173/",
+  "api_proxy_target": "http://127.0.0.1:8000/",
+  "validation_torch_intraop_threads": 4
+}

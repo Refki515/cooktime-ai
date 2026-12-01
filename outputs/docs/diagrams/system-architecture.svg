@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Sora, Segoe UI, Arial, sans-serif">
+  <rect width="960" height="420" fill="#FFFFFF"/>
+  <text x="32" y="40" font-size="20" font-weight="700" fill="#4A101D">CookTime AI — System Architecture (CPU-First Modular Monolith)</text>
+  <rect x="32" y="75" width="190" height="90" rx="10" fill="#FAF7F2" stroke="#722F37" stroke-width="2"/>
+  <text x="127" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#4A101D">Frontend SPA</text>
+  <text x="127" y="134" text-anchor="middle" font-size="12" fill="#74686B">React 19 + Vite (:5173)</text>
+  <text x="127" y="150" text-anchor="middle" font-size="11" fill="#74686B">Sora + GSAP + Motion</text>
+
+  <rect x="285" y="75" width="200" height="90" rx="10" fill="#FAF7F2" stroke="#722F37" stroke-width="2"/>
+  <text x="385" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#4A101D">FastAPI Backend</text>
+  <text x="385" y="134" text-anchor="middle" font-size="12" fill="#74686B">Uvicorn 1 Worker (:8000)</text>
+  <text x="385" y="150" text-anchor="middle" font-size="11" fill="#74686B">Pydantic + CORS + /api/v1</text>
+
+  <rect x="555" y="55" width="370" height="155" rx="10" fill="#FFFFFF" stroke="#B9975B" stroke-width="2"/>
+  <text x="740" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#4A101D">CPU Model Registry &amp; Inference</text>
+  <rect x="575" y="98" width="104" height="92" rx="6" fill="#FAF7F2" stroke="#E4DBD8"/>
+  <text x="627" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#262124">TF-IDF + LR</text>
+  <text x="627" y="148" text-anchor="middle" font-size="11" fill="#74686B">Joblib CPU</text>
+  <text x="627" y="166" text-anchor="middle" font-size="11" fill="#74686B">Baseline</text>
+
+  <rect x="689" y="98" width="104" height="92" rx="6" fill="#FAF7F2" stroke="#E4DBD8"/>
+  <text x="741" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#262124">BiLSTM</text>
+  <text x="741" y="148" text-anchor="middle" font-size="11" fill="#74686B">PyTorch Seed 42</text>
+  <text x="741" y="166" text-anchor="middle" font-size="11" fill="#74686B">Max 351 tok</text>
+
+  <rect x="803" y="98" width="104" height="92" rx="6" fill="#FAF7F2" stroke="#E4DBD8"/>
+  <text x="855" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#262124">IndoBERT</text>
+  <text x="855" y="148" text-anchor="middle" font-size="11" fill="#74686B">Offline Seed 42</text>
+  <text x="855" y="166" text-anchor="middle" font-size="11" fill="#74686B">Max 384 tok</text>
+
+  <rect x="285" y="250" width="200" height="95" rx="10" fill="#FAF7F2" stroke="#8B7C80" stroke-width="1.5"/>
+  <text x="385" y="286" text-anchor="middle" font-size="14" font-weight="700" fill="#4A101D">Research Data Service</text>
+  <text x="385" y="308" text-anchor="middle" font-size="12" fill="#74686B">Allowlist + SHA-256</text>
+  <text x="385" y="326" text-anchor="middle" font-size="11" fill="#74686B">Snapshot Cache</text>
+
+  <rect x="555" y="250" width="370" height="95" rx="10" fill="#FAF7F2" stroke="#8B7C80" stroke-width="1.5"/>
+  <text x="740" y="286" text-anchor="middle" font-size="14" font-weight="700" fill="#4A101D">Verified Local Artifacts (Read-Only)</text>
+  <text x="740" y="308" text-anchor="middle" font-size="12" fill="#74686B">artifacts/runtime/models &amp; artifacts/runtime/research</text>
+  <text x="740" y="326" text-anchor="middle" font-size="11" fill="#74686B">No Database · No External AI API · No Auth</text>
+
+  <line x1="222" y1="120" x2="285" y2="120" stroke="#722F37" stroke-width="2"/>
+  <polygon points="285,120 277,115 277,125" fill="#722F37"/>
+  <line x1="485" y1="120" x2="555" y2="120" stroke="#722F37" stroke-width="2"/>
+  <polygon points="555,120 547,115 547,125" fill="#722F37"/>
+  <line x1="385" y1="165" x2="385" y2="250" stroke="#722F37" stroke-width="2"/>
+  <polygon points="385,250 380,242 390,242" fill="#722F37"/>
+  <line x1="485" y1="297" x2="555" y2="297" stroke="#8B7C80" stroke-width="2"/>
+  <polygon points="555,297 547,292 547,302" fill="#8B7C80"/>
+</svg>

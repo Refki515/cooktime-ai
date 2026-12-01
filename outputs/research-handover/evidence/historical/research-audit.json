@@ -1,0 +1,20 @@
+{
+  "dataset_recipes": 1400,
+  "performance_values_matched": 35,
+  "bootstrap_intervals_matched": 19,
+  "bootstrap_iterations": 2000,
+  "held_out_recipes": 203,
+  "held_out_groups": 182,
+  "held_out_affected_recipes": 56,
+  "additional_values_matched": {
+    "per-class": 75,
+    "confusion-matrices": 54,
+    "ablation": 18,
+    "ablation?split=validation": 18,
+    "temporal": 96,
+    "temporal?split=validation": 64,
+    "prediction-flips": 24,
+    "ordinal-errors": 20,
+    "efficiency": 12
+  }
+}

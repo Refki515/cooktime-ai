@@ -1,0 +1,213 @@
+
+Running 2 tests using 1 worker
+
+(node:28044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 ..\..\..\frontend\e2e\cooktime.spec.ts:19:1 › navigation, mobile menu, and not found (13.4s)
+(node:24832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 ..\..\..\frontend\e2e\cooktime.spec.ts:206:1 › keyboard, focus and automated WCAG rules (9.0s)
+
+
+  1) ..\..\..\frontend\e2e\cooktime.spec.ts:19:1 › navigation, mobile menu, and not found ──────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('heading', { level: 1 })
+    Expected: "Kenali Durasi Memasak."
+    Received: "KenaliDurasiMemasak."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "soft toHaveText" getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { level: 1 })
+        14 × locator resolved to <h1 class="gsap-hero-item">…</h1>
+           - unexpected value "KenaliDurasiMemasak."
+
+
+      20 |   await page.goto('/')
+      21 |   const heading = page.getByRole('heading', {level:1})
+    > 22 |   await expect.soft(heading).toHaveText(landingTitle)
+         |                              ^
+      23 |   await expect.soft(heading).toHaveAccessibleName(landingTitle)
+      24 |   await expect.soft(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.ico')
+      25 |   const icon = await request.get('/favicon.ico')
+        at <workspace>\frontend\e2e\cooktime.spec.ts:22:30
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('link[rel="icon"]')
+    Expected: "/favicon.ico"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "soft toHaveAttribute" locator('link[rel="icon"]') with timeout 5000ms
+      - waiting for locator('link[rel="icon"]')
+
+
+      22 |   await expect.soft(heading).toHaveText(landingTitle)
+      23 |   await expect.soft(heading).toHaveAccessibleName(landingTitle)
+    > 24 |   await expect.soft(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.ico')
+         |                                                       ^
+      25 |   const icon = await request.get('/favicon.ico')
+      26 |   expect.soft(icon.status()).toBe(200)
+      27 |   expect.soft(icon.headers()['content-type']).toMatch(/^image\/(?:x-icon|vnd\.microsoft\.icon)(?:;|$)/)
+        at <workspace>\frontend\e2e\cooktime.spec.ts:24:55
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      24 |   await expect.soft(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.ico')
+      25 |   const icon = await request.get('/favicon.ico')
+    > 26 |   expect.soft(icon.status()).toBe(200)
+         |                              ^
+      27 |   expect.soft(icon.headers()['content-type']).toMatch(/^image\/(?:x-icon|vnd\.microsoft\.icon)(?:;|$)/)
+      28 |   expect.soft([...(await icon.body()).subarray(0, 4)]).toEqual([0, 0, 1, 0])
+      29 |   await page.getByRole('link',{name:'Analisis resep',exact:true}).last().click()
+        at <workspace>\frontend\e2e\cooktime.spec.ts:26:30
+
+    TypeError: expect(received).toMatch(expected)
+
+    Matcher error: received value must be a string
+
+    Received has value: undefined
+
+      25 |   const icon = await request.get('/favicon.ico')
+      26 |   expect.soft(icon.status()).toBe(200)
+    > 27 |   expect.soft(icon.headers()['content-type']).toMatch(/^image\/(?:x-icon|vnd\.microsoft\.icon)(?:;|$)/)
+         |                                               ^
+      28 |   expect.soft([...(await icon.body()).subarray(0, 4)]).toEqual([0, 0, 1, 0])
+      29 |   await page.getByRole('link',{name:'Analisis resep',exact:true}).last().click()
+      30 |   await expect(page).toHaveURL(/\/analyze$/)
+        at <workspace>\frontend\e2e\cooktime.spec.ts:27:47
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 1
+
+    - Array [
+    -   0,
+    -   0,
+    -   1,
+    -   0,
+    - ]
+    + Array []
+
+      26 |   expect.soft(icon.status()).toBe(200)
+      27 |   expect.soft(icon.headers()['content-type']).toMatch(/^image\/(?:x-icon|vnd\.microsoft\.icon)(?:;|$)/)
+    > 28 |   expect.soft([...(await icon.body()).subarray(0, 4)]).toEqual([0, 0, 1, 0])
+         |                                                        ^
+      29 |   await page.getByRole('link',{name:'Analisis resep',exact:true}).last().click()
+      30 |   await expect(page).toHaveURL(/\/analyze$/)
+      31 |   await page.getByRole('navigation',{name:'Navigasi utama'}).getByText('Hasil Penelitian').click()
+        at <workspace>\frontend\e2e\cooktime.spec.ts:28:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    artifacts\cooktime-navigation-mobile-menu-and-not-found\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: artifacts\cooktime-navigation-mobile-menu-and-not-found\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    artifacts\cooktime-navigation-mobile-menu-and-not-found\trace.zip
+    Usage:
+
+        npx playwright show-trace artifacts\cooktime-navigation-mobile-menu-and-not-found\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) ..\..\..\frontend\e2e\cooktime.spec.ts:206:1 › keyboard, focus and automated WCAG rules ───────
+
+    Error: no-preference
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      247 |     const transition: {frames:number, minOpacity:number, moving:boolean} = await page.evaluate(() => Reflect.get(window, 'analyzerTransition'))
+      248 |     expect.soft(transition.frames, reducedMotion).toBeGreaterThan(1)
+    > 249 |     expect.soft(transition.minOpacity, reducedMotion).toBe(1)
+          |                                                       ^
+      250 |     expect.soft(transition.moving, reducedMotion).toBe(reducedMotion === 'no-preference')
+      251 |   }
+      252 |
+        at <workspace>\frontend\e2e\cooktime.spec.ts:249:55
+
+    Error: reduce
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      247 |     const transition: {frames:number, minOpacity:number, moving:boolean} = await page.evaluate(() => Reflect.get(window, 'analyzerTransition'))
+      248 |     expect.soft(transition.frames, reducedMotion).toBeGreaterThan(1)
+    > 249 |     expect.soft(transition.minOpacity, reducedMotion).toBe(1)
+          |                                                       ^
+      250 |     expect.soft(transition.moving, reducedMotion).toBe(reducedMotion === 'no-preference')
+      251 |   }
+      252 |
+        at <workspace>\frontend\e2e\cooktime.spec.ts:249:55
+
+    Error: reduce
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      248 |     expect.soft(transition.frames, reducedMotion).toBeGreaterThan(1)
+      249 |     expect.soft(transition.minOpacity, reducedMotion).toBe(1)
+    > 250 |     expect.soft(transition.moving, reducedMotion).toBe(reducedMotion === 'no-preference')
+          |                                                   ^
+      251 |   }
+      252 |
+      253 |   for (const route of routes) {
+        at <workspace>\frontend\e2e\cooktime.spec.ts:250:51
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('heading', { level: 1 })
+    Expected: "Kenali Durasi Memasak."
+    Received: "KenaliDurasiMemasak."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { level: 1 })
+        14 × locator resolved to <h1 class="gsap-hero-item">…</h1>
+           - unexpected value "KenaliDurasiMemasak."
+
+
+      253 |   for (const route of routes) {
+      254 |     await page.goto(route.path)
+    > 255 |     await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)
+          |                                                       ^
+      256 |     await expect(page.locator('main > div').first()).toHaveCSS('opacity', '1')
+      257 |     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()
+      258 |     expect(results.violations.map(({id,nodes}) => ({id,targets:nodes.map(({target}) => target)})), route.path).toEqual([])
+        at <workspace>\frontend\e2e\cooktime.spec.ts:255:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    artifacts\cooktime-keyboard-focus-and-automated-WCAG-rules\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: artifacts\cooktime-keyboard-focus-and-automated-WCAG-rules\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    artifacts\cooktime-keyboard-focus-and-automated-WCAG-rules\trace.zip
+    Usage:
+
+        npx playwright show-trace artifacts\cooktime-keyboard-focus-and-automated-WCAG-rules\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    ..\..\..\frontend\e2e\cooktime.spec.ts:19:1 › navigation, mobile menu, and not found ───────────
+    ..\..\..\frontend\e2e\cooktime.spec.ts:206:1 › keyboard, focus and automated WCAG rules ────────
+EXIT_CODE=1

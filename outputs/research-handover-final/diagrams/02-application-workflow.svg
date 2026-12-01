@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="754" viewBox="0 0 1160 754" role="img" aria-labelledby="title desc">
+  <title id="title">Alur penggunaan aplikasi</title>
+  <desc id="desc">Browser membuka salah satu dari empat halaman utama. Pada Analyzer, pengguna memilih model, memperbaiki isian yang gagal validasi, lalu memperoleh hasil prediksi atau pesan untuk mencoba lagi.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#3b5d5b"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="754" fill="#ffffff"/>
+  <g font-family="Aptos, Segoe UI, Arial, sans-serif">
+    <line x1="44" y1="86" x2="1116" y2="86" stroke="#9aaea7" stroke-width="1.4"/>
+    <text x="44" y="60" font-size="35" font-weight="700" text-anchor="start" fill="#14282b">Alur penggunaan aplikasi</text>
+  <path d="M580 195 L580 228 L168 228 L168 260" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M580 195 L580 228 L442 228 L442 260" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M580 195 L580 228 L716 228 L716 260" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M580 195 L580 228 L990 228 L990 260" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M442 370 L442 427" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M316 481 L296 481" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M442 535 L442 598" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M568 651 L588 651" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M442 701 L442 719 L990 719 L990 703" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <g data-box="route" data-bounds="430,125,300,68">
+    <rect x="430" y="125" width="300" height="68" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="580" y="168" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Navigasi CookTime AI</text>
+    
+  </g>
+  <g data-box="home" data-bounds="44,264,248,104">
+    <rect x="44" y="264" width="248" height="104" rx="6" fill="#f5f7f6" stroke="#516664" stroke-width="1.5"/>
+    <text x="168" y="302" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Beranda</text>
+    <text x="168" y="329" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">/</text>
+    <text x="168" y="352" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Ringkasan dataset dan model</text>
+  </g>
+  <g data-box="analyzer" data-bounds="318,264,248,104">
+    <rect x="318" y="264" width="248" height="104" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="442" y="302" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Analyzer</text>
+    <text x="442" y="329" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">/analyze</text>
+    <text x="442" y="352" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Isi resep dan pilih model</text>
+  </g>
+  <g data-box="research" data-bounds="592,264,248,104">
+    <rect x="592" y="264" width="248" height="104" rx="6" fill="#f5f7f6" stroke="#516664" stroke-width="1.5"/>
+    <text x="716" y="302" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Hasil penelitian</text>
+    <text x="716" y="329" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">/research</text>
+    <text x="716" y="352" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Agregat, grafik dan tabel</text>
+  </g>
+  <g data-box="method" data-bounds="866,264,248,104">
+    <rect x="866" y="264" width="248" height="104" rx="6" fill="#f5f7f6" stroke="#516664" stroke-width="1.5"/>
+    <text x="990" y="302" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Metodologi</text>
+    <text x="990" y="329" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">/methodology</text>
+    <text x="990" y="352" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Protokol dan keterbatasan</text>
+  </g>
+  <g data-box="invalid" data-bounds="44,431,248,102">
+    <rect x="44" y="431" width="248" height="102" rx="6" fill="#f8edeb" stroke="#824b47" stroke-width="1.5"/>
+    <text x="168" y="468" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Perbaiki isian</text>
+    <text x="168" y="495" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Pesan per bidang dan fokus</text>
+    <text x="168" y="518" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">ke bidang pertama yang salah</text>
+  </g>
+  <g data-box="validate" data-bounds="318,431,248,102">
+    <rect x="318" y="431" width="248" height="102" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="442" y="468" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Validasi di browser</text>
+    <text x="442" y="495" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Bahan dan instruksi wajib</text>
+    <text x="442" y="518" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Panjang isian dibatasi</text>
+  </g>
+  <g data-box="post" data-bounds="318,602,248,97">
+    <rect x="318" y="602" width="248" height="97" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="442" y="636.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Kirim analisis</text>
+    <text x="442" y="663.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">POST /api/v1/predict</text>
+    <text x="442" y="686.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Cegah submit ganda</text>
+  </g>
+  <g data-box="result" data-bounds="592,602,248,97">
+    <rect x="592" y="602" width="248" height="97" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="716" y="636.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Tampilkan prediksi</text>
+    <text x="716" y="663.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Kelas, probabilitas, waktu CPU</text>
+    <text x="716" y="686.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">dan peringatan bila tersedia</text>
+  </g>
+  <g data-box="failure" data-bounds="866,602,248,97">
+    <rect x="866" y="602" width="248" height="97" rx="6" fill="#f8edeb" stroke="#824b47" stroke-width="1.5"/>
+    <text x="990" y="636.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Analisis gagal</text>
+    <text x="990" y="663.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Pesan kesalahan dan</text>
+    <text x="990" y="686.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">pilihan untuk mencoba lagi</text>
+  </g>
+  <text x="477" y="570" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Lolos</text>
+  <text x="717" y="585" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Respons 200</text>
+  <text x="991" y="585" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Galat API / jaringan</text>
+  <line x1="44" y1="736" x2="1116" y2="736" stroke="#9aaea7" stroke-width="1.2"/>
+  
+  </g>
+</svg>

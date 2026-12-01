@@ -1,0 +1,320 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "<workspace>\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "<workspace>\\frontend\\playwright.config.ts",
+      "--reporter",
+      "list,json",
+      "--output",
+      "<workspace>\\work\\final-targeted\\browser-red\\artifacts",
+      "--grep",
+      "navigation, mobile|keyboard, focus"
+    ],
+    "configFile": "<workspace>\\frontend\\playwright.config.ts",
+    "rootDir": "<workspace>/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<workspace>/work/final-targeted/browser-red/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "<workspace>/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 110000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<workspace>\\work\\final-targeted\\browser-red\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "<workspace>\\frontend\\e2e",
+        "snapshotDir": "<workspace>\\frontend\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 110000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5173",
+          "channel": "chrome",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "cooktime.spec.ts",
+      "file": "cooktime.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "navigation, mobile menu, and not found",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13352,
+                  "error": {
+                    "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \"Kenali Durasi Memasak.\"\nReceived: \"KenaliDurasiMemasak.\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"soft toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n",
+                    "stack": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \"Kenali Durasi Memasak.\"\nReceived: \"KenaliDurasiMemasak.\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"soft toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:22:30",
+                    "location": {
+                      "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                      "column": 30,
+                      "line": 22
+                    },
+                    "snippet": "  20 |   await page.goto('/')\n  21 |   const heading = page.getByRole('heading', {level:1})\n> 22 |   await expect.soft(heading).toHaveText(landingTitle)\n     |                              ^\n  23 |   await expect.soft(heading).toHaveAccessibleName(landingTitle)\n  24 |   await expect.soft(page.locator('link[rel=\"icon\"]')).toHaveAttribute('href', '/favicon.ico')\n  25 |   const icon = await request.get('/favicon.ico')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 30,
+                        "line": 22
+                      },
+                      "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \"Kenali Durasi Memasak.\"\nReceived: \"KenaliDurasiMemasak.\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"soft toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n\n  20 |   await page.goto('/')\n  21 |   const heading = page.getByRole('heading', {level:1})\n> 22 |   await expect.soft(heading).toHaveText(landingTitle)\n     |                              ^\n  23 |   await expect.soft(heading).toHaveAccessibleName(landingTitle)\n  24 |   await expect.soft(page.locator('link[rel=\"icon\"]')).toHaveAttribute('href', '/favicon.ico')\n  25 |   const icon = await request.get('/favicon.ico')\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:22:30"
+                    },
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 55,
+                        "line": 24
+                      },
+                      "message": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator: locator('link[rel=\"icon\"]')\nExpected: \"/favicon.ico\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"soft toHaveAttribute\" locator('link[rel=\"icon\"]') with timeout 5000ms\n  - waiting for locator('link[rel=\"icon\"]')\n\n\n  22 |   await expect.soft(heading).toHaveText(landingTitle)\n  23 |   await expect.soft(heading).toHaveAccessibleName(landingTitle)\n> 24 |   await expect.soft(page.locator('link[rel=\"icon\"]')).toHaveAttribute('href', '/favicon.ico')\n     |                                                       ^\n  25 |   const icon = await request.get('/favicon.ico')\n  26 |   expect.soft(icon.status()).toBe(200)\n  27 |   expect.soft(icon.headers()['content-type']).toMatch(/^image\\/(?:x-icon|vnd\\.microsoft\\.icon)(?:;|$)/)\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:24:55"
+                    },
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 30,
+                        "line": 26
+                      },
+                      "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404\n\n  24 |   await expect.soft(page.locator('link[rel=\"icon\"]')).toHaveAttribute('href', '/favicon.ico')\n  25 |   const icon = await request.get('/favicon.ico')\n> 26 |   expect.soft(icon.status()).toBe(200)\n     |                              ^\n  27 |   expect.soft(icon.headers()['content-type']).toMatch(/^image\\/(?:x-icon|vnd\\.microsoft\\.icon)(?:;|$)/)\n  28 |   expect.soft([...(await icon.body()).subarray(0, 4)]).toEqual([0, 0, 1, 0])\n  29 |   await page.getByRole('link',{name:'Analisis resep',exact:true}).last().click()\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:26:30"
+                    },
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 47,
+                        "line": 27
+                      },
+                      "message": "TypeError: expect(received).toMatch(expected)\n\nMatcher error: received value must be a string\n\nReceived has value: undefined\n\n  25 |   const icon = await request.get('/favicon.ico')\n  26 |   expect.soft(icon.status()).toBe(200)\n> 27 |   expect.soft(icon.headers()['content-type']).toMatch(/^image\\/(?:x-icon|vnd\\.microsoft\\.icon)(?:;|$)/)\n     |                                               ^\n  28 |   expect.soft([...(await icon.body()).subarray(0, 4)]).toEqual([0, 0, 1, 0])\n  29 |   await page.getByRole('link',{name:'Analisis resep',exact:true}).last().click()\n  30 |   await expect(page).toHaveURL(/\\/analyze$/)\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:27:47"
+                    },
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 56,
+                        "line": 28
+                      },
+                      "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 6\n+ Received  + 1\n\n- Array [\n-   0,\n-   0,\n-   1,\n-   0,\n- ]\n+ Array []\n\n  26 |   expect.soft(icon.status()).toBe(200)\n  27 |   expect.soft(icon.headers()['content-type']).toMatch(/^image\\/(?:x-icon|vnd\\.microsoft\\.icon)(?:;|$)/)\n> 28 |   expect.soft([...(await icon.body()).subarray(0, 4)]).toEqual([0, 0, 1, 0])\n     |                                                        ^\n  29 |   await page.getByRole('link',{name:'Analisis resep',exact:true}).last().click()\n  30 |   await expect(page).toHaveURL(/\\/analyze$/)\n  31 |   await page.getByRole('navigation',{name:'Navigasi utama'}).getByText('Hasil Penelitian').click()\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:28:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T06:11:57.437Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "<workspace>\\work\\final-targeted\\browser-red\\artifacts\\cooktime-navigation-mobile-menu-and-not-found\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<workspace>\\work\\final-targeted\\browser-red\\artifacts\\cooktime-navigation-mobile-menu-and-not-found\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "<workspace>\\work\\final-targeted\\browser-red\\artifacts\\cooktime-navigation-mobile-menu-and-not-found\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                    "column": 30,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-37372ba32779ed6e7a89",
+          "file": "cooktime.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "keyboard, focus and automated WCAG rules",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8993,
+                  "error": {
+                    "message": "Error: no-preference\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 1\nReceived: 0",
+                    "stack": "Error: no-preference\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 1\nReceived: 0\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:249:55",
+                    "location": {
+                      "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                      "column": 55,
+                      "line": 249
+                    },
+                    "snippet": "  247 |     const transition: {frames:number, minOpacity:number, moving:boolean} = await page.evaluate(() => Reflect.get(window, 'analyzerTransition'))\n  248 |     expect.soft(transition.frames, reducedMotion).toBeGreaterThan(1)\n> 249 |     expect.soft(transition.minOpacity, reducedMotion).toBe(1)\n      |                                                       ^\n  250 |     expect.soft(transition.moving, reducedMotion).toBe(reducedMotion === 'no-preference')\n  251 |   }\n  252 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 55,
+                        "line": 249
+                      },
+                      "message": "Error: no-preference\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 1\nReceived: 0\n\n  247 |     const transition: {frames:number, minOpacity:number, moving:boolean} = await page.evaluate(() => Reflect.get(window, 'analyzerTransition'))\n  248 |     expect.soft(transition.frames, reducedMotion).toBeGreaterThan(1)\n> 249 |     expect.soft(transition.minOpacity, reducedMotion).toBe(1)\n      |                                                       ^\n  250 |     expect.soft(transition.moving, reducedMotion).toBe(reducedMotion === 'no-preference')\n  251 |   }\n  252 |\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:249:55"
+                    },
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 55,
+                        "line": 249
+                      },
+                      "message": "Error: reduce\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 1\nReceived: 0\n\n  247 |     const transition: {frames:number, minOpacity:number, moving:boolean} = await page.evaluate(() => Reflect.get(window, 'analyzerTransition'))\n  248 |     expect.soft(transition.frames, reducedMotion).toBeGreaterThan(1)\n> 249 |     expect.soft(transition.minOpacity, reducedMotion).toBe(1)\n      |                                                       ^\n  250 |     expect.soft(transition.moving, reducedMotion).toBe(reducedMotion === 'no-preference')\n  251 |   }\n  252 |\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:249:55"
+                    },
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 51,
+                        "line": 250
+                      },
+                      "message": "Error: reduce\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true\n\n  248 |     expect.soft(transition.frames, reducedMotion).toBeGreaterThan(1)\n  249 |     expect.soft(transition.minOpacity, reducedMotion).toBe(1)\n> 250 |     expect.soft(transition.moving, reducedMotion).toBe(reducedMotion === 'no-preference')\n      |                                                   ^\n  251 |   }\n  252 |\n  253 |   for (const route of routes) {\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:250:51"
+                    },
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 55,
+                        "line": 255
+                      },
+                      "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \"Kenali Durasi Memasak.\"\nReceived: \"KenaliDurasiMemasak.\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n\n  253 |   for (const route of routes) {\n  254 |     await page.goto(route.path)\n> 255 |     await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                       ^\n  256 |     await expect(page.locator('main > div').first()).toHaveCSS('opacity', '1')\n  257 |     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()\n  258 |     expect(results.violations.map(({id,nodes}) => ({id,targets:nodes.map(({target}) => target)})), route.path).toEqual([])\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:255:55"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T06:12:13.461Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "<workspace>\\work\\final-targeted\\browser-red\\artifacts\\cooktime-keyboard-focus-and-automated-WCAG-rules\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<workspace>\\work\\final-targeted\\browser-red\\artifacts\\cooktime-keyboard-focus-and-automated-WCAG-rules\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "<workspace>\\work\\final-targeted\\browser-red\\artifacts\\cooktime-keyboard-focus-and-automated-WCAG-rules\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                    "column": 55,
+                    "line": 249
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-b451bd707b7c24280dbb",
+          "file": "cooktime.spec.ts",
+          "line": 206,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T06:11:56.539Z",
+    "duration": 27652.565000000002,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

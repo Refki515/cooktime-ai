@@ -1,0 +1,33 @@
+---
+title: Integrasi data penelitian
+config:
+  theme: base
+  flowchart:
+    htmlLabels: false
+    curve: linear
+  themeVariables:
+    fontFamily: Arial
+    lineColor: "#3b5d5b"
+    textColor: "#14282b"
+---
+flowchart TB
+    accTitle: Integrasi data penelitian
+    accDescr: Arsip dataset dan hasil riset menjadi sumber agregat. Kode sumber memeriksa entri saat request, sementara paket Windows memakai snapshot hasil pemeriksaan saat build. API menyajikan data agregat dan provenance kepada halaman terkait.
+    dataset["CookTime_Dataset_v1.0.zip<br/>research_config.json dan split_manifest.csv<br/>Ringkasan label, split dan grup resep"]:::source
+    results["CookTime_Final_Research_Results.zip<br/>final_testing/final_test_summary.csv · held-out<br/>advanced_experiments/ablation_comparison.csv · validasi<br/>Agregat statistik, protokol dan benchmark"]:::source
+    prepare["Persiapan aset lokal<br/>Cek isi ZIP dan SHA-256, lalu ekstrak entri terpilih"]:::core
+    source["Lingkungan proyek sumber<br/>ResearchData memilih entri dan memeriksa SHA-256<br/>Validasi skema, cakupan dan nilai per request"]:::core
+    windows["Paket Windows<br/>Build memanggil ResearchData untuk membuat research.json<br/>ResearchSnapshot memuat agregat saat startup"]:::core
+    api["GET /api/v1/research/{section}<br/>Data agregat dan metadata provenance<br/>Entri sumber, split, scope, n, agregasi dan satuan"]:::core
+    ui["Beranda, Hasil Penelitian dan Metodologi"]:::neutral
+    dataset --> prepare
+    results --> prepare
+    prepare --> source
+    prepare --> windows
+    source --> api
+    windows --> api
+    api --> ui
+    classDef core fill:#e8f1ed,stroke:#285b50,color:#14282b
+    classDef neutral fill:#f5f7f6,stroke:#516664,color:#14282b
+    classDef source fill:#fbf4e4,stroke:#76623e,color:#14282b
+    classDef error fill:#f8edeb,stroke:#824b47,color:#14282b

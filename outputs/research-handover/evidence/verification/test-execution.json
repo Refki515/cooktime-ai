@@ -1,0 +1,99 @@
+{
+  "base_url": "http://127.0.0.1:5173/",
+  "locale_for_dates": "Asia/Jakarta",
+  "runs": {
+    "frontend-unit": {
+      "command": "npm.cmd --prefix frontend test",
+      "exit_code": 0,
+      "output": "frontend-unit.txt"
+    },
+    "frontend-lint": {
+      "command": "npm.cmd --prefix frontend run lint",
+      "exit_code": 0,
+      "output": "frontend-lint.txt"
+    },
+    "frontend-build": {
+      "command": "npm.cmd --prefix frontend run build -- --outDir ../work/research-handover/build",
+      "exit_code": 0,
+      "output": "frontend-build.txt"
+    },
+    "backend-tests": {
+      "command": "backend/.venv/Scripts/python.exe -B -m pytest -q -o cache_dir=work/research-handover/pytest-cache backend/tests",
+      "exit_code": 0,
+      "output": "backend-tests.txt",
+      "environment_overrides": {
+        "PYTHONPATH": "backend",
+        "COOKTIME_TEST_DATASET_DIR": "artifacts/runtime/dataset",
+        "COOKTIME_TEST_RESEARCH_DIR": "artifacts/runtime/research"
+      }
+    },
+    "backend-lint": {
+      "command": "backend/.venv/Scripts/python.exe -B -m ruff check --no-cache backend/app backend/tests scripts",
+      "exit_code": 0,
+      "output": "backend-lint.txt"
+    },
+    "asset-checksums": {
+      "command": "backend/.venv/Scripts/python.exe -B scripts/prepare_assets.py --source <Publikasi> --verify-only",
+      "exit_code": 0,
+      "output": "asset-checksums.txt"
+    },
+    "research-audit": {
+      "command": "backend/.venv/Scripts/python.exe -B scripts/audit_research.py --source <Publikasi> --base http://127.0.0.1:5173 --output <research-audit.json>",
+      "exit_code": 0,
+      "output": "research-audit.txt"
+    },
+    "validation-console": {
+      "command": "backend/.venv/Scripts/python.exe -B scripts/validate_inference.py --artifacts artifacts/runtime --threads 4 --output <model-validation.json>",
+      "exit_code": 0,
+      "output": "validation-console.txt"
+    },
+    "publication": {
+      "command": "node.exe work/research-handover/publication.cjs",
+      "exit_code": 0,
+      "output": "publication.txt"
+    },
+    "publication-first-attempt": {
+      "command": "node.exe work/research-handover/publication.cjs (selector harness versi awal)",
+      "exit_code": 1,
+      "output": "publication-first-attempt.txt"
+    },
+    "publication-favicon-attempt": {
+      "command": "node.exe work/research-handover/publication.cjs (aturan console ketat sebelum diagnosis favicon)",
+      "exit_code": 1,
+      "output": "publication-favicon-attempt.txt"
+    },
+    "publication-axe-setup-attempt": {
+      "command": "node.exe work/research-handover/publication.cjs (percobaan awal konfigurasi Axe)",
+      "exit_code": 1,
+      "output": "publication-axe-setup-attempt.txt"
+    },
+    "publication-initial-contrast": {
+      "command": "node.exe work/research-handover/publication.cjs (pemindaian Axe tanpa menunggu transisi opacity mencapai 1)",
+      "exit_code": 0,
+      "output": "publication-initial-contrast.txt"
+    },
+    "browser-navigation": {
+      "command": "node.exe work/research-handover/navigation.cjs (navigasi, fallback, CORS lokal)",
+      "exit_code": 0,
+      "output": "browser-navigation.txt"
+    },
+    "playwright-console": {
+      "command": "node.exe <frontend/node_modules/@playwright/test/cli.js> test --config <frontend/playwright.config.ts> --reporter list,json --output <test-artifacts>",
+      "exit_code": 1,
+      "output": "playwright-console.txt",
+      "stats": {
+        "startTime": "2026-11-29T05:27:38.519Z",
+        "duration": 275050.86699999997,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 7,
+        "flaky": 0
+      },
+      "environment_overrides": {
+        "COOKTIME_FRONTEND_URL": "http://127.0.0.1:5173",
+        "COOKTIME_BROWSER_CHANNEL": "chrome",
+        "PLAYWRIGHT_JSON_OUTPUT_FILE": "<work>/browser-check/playwright-results.json"
+      }
+    }
+  }
+}

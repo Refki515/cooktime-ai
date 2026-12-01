@@ -1,0 +1,71 @@
+{
+  "device": "cpu",
+  "system": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.13.16",
+  "runtime_packages": {
+    "torch": "2.14.1+cpu",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "torch_intraop_threads": 4,
+  "model_manifest_sha256": "dbba82999b9d15f76d7cbc11776c9c499c074ea4b7357aed7cac02c888094a68",
+  "source": "CookTime_Dataset_v1.0.zip::validation.csv",
+  "split": "validation",
+  "scenario": "E3_combined",
+  "sample_count": 206,
+  "preprocessing_matches": 206,
+  "offline_mode": true,
+  "setup_ms": 7238.732199999504,
+  "process_peak_working_set_mib": 988.71875,
+  "models": {
+    "tfidf_lr": {
+      "reference": "Verified exported Joblib pipeline called directly in the same CPU runtime",
+      "matches": 206,
+      "mismatches": 0,
+      "valid_probability_distributions": 206,
+      "max_probability_difference_vs_reference": 0.0,
+      "probability_comparison_tolerance": 1e-05,
+      "truncated_inputs": null,
+      "load_ms": 9563.071099983063,
+      "first_inference_ms": 5.264700012048706,
+      "warm_inference_median_ms": 2.8631000022869557,
+      "warm_inference_p95_ms": 4.698600008850917
+    },
+    "bilstm": {
+      "reference": "robustness_validation/validation_predictions.csv · E3_combined · seed 42",
+      "matches": 206,
+      "mismatches": 0,
+      "valid_probability_distributions": 206,
+      "max_probability_difference_vs_reference": null,
+      "probability_comparison_tolerance": null,
+      "truncated_inputs": 8,
+      "load_ms": 74.59599999128841,
+      "first_inference_ms": 13.302200008183718,
+      "warm_inference_median_ms": 3.710300021339208,
+      "warm_inference_p95_ms": 6.669199996395037
+    },
+    "indobert": {
+      "reference": "robustness_validation/validation_predictions.csv · E3_combined · seed 42",
+      "matches": 206,
+      "mismatches": 0,
+      "valid_probability_distributions": 206,
+      "max_probability_difference_vs_reference": null,
+      "probability_comparison_tolerance": null,
+      "truncated_inputs": 9,
+      "load_ms": 33310.58700001449,
+      "first_inference_ms": 328.1783999991603,
+      "warm_inference_median_ms": 249.57650000578724,
+      "warm_inference_p95_ms": 477.84239999600686
+    }
+  },
+  "reference_gaps": [
+    "TF-IDF per-recipe Colab predictions are unavailable.",
+    "Neural model per-class Colab probabilities are unavailable."
+  ]
+}

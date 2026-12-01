@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" font-family="Sora, Segoe UI, Arial, sans-serif">
+  <rect width="960" height="280" fill="#FFFFFF"/>
+  <text x="32" y="38" font-size="19" font-weight="700" fill="#4A101D">CookTime AI — E3 Inference Pipeline (CPU-First)</text>
+  <rect x="32" y="80" width="165" height="100" rx="8" fill="#FAF7F2" stroke="#722F37" stroke-width="1.8"/>
+  <text x="114" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#4A101D">1. Input Teks</text>
+  <text x="114" y="140" text-anchor="middle" font-size="11" fill="#74686B">Ingredients + Instructions</text>
+  <text x="114" y="158" text-anchor="middle" font-size="10.5" fill="#74686B">(recipe_name dikecualikan)</text>
+
+  <rect x="230" y="80" width="185" height="100" rx="8" fill="#FAF7F2" stroke="#722F37" stroke-width="1.8"/>
+  <text x="322" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#4A101D">2. Preprocessing E3</text>
+  <text x="322" y="140" text-anchor="middle" font-size="11" fill="#74686B">NFKC + Strip Zero-Width</text>
+  <text x="322" y="158" text-anchor="middle" font-size="10.5" fill="#74686B">Bahan: ... Instruksi: ...</text>
+
+  <rect x="448" y="60" width="245" height="145" rx="8" fill="#FFFFFF" stroke="#B9975B" stroke-width="1.8"/>
+  <text x="570" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="#4A101D">3. Eksekusi Model Lokal</text>
+  <text x="570" y="112" text-anchor="middle" font-size="11.5" fill="#262124">TF-IDF + LR (Joblib Pipeline)</text>
+  <text x="570" y="138" text-anchor="middle" font-size="11.5" fill="#262124">BiLSTM (Vocab + Max 351 tok)</text>
+  <text x="570" y="164" text-anchor="middle" font-size="11.5" fill="#262124">IndoBERT (Tokenizer + Max 384 tok)</text>
+
+  <rect x="726" y="80" width="202" height="100" rx="8" fill="#EAD5D8" stroke="#722F37" stroke-width="1.8"/>
+  <text x="827" y="115" text-anchor="middle" font-size="13" font-weight="700" fill="#4A101D">4. Output Terstruktur</text>
+  <text x="827" y="137" text-anchor="middle" font-size="11" fill="#262124">0=Fast | 1=Medium | 2=Slow</text>
+  <text x="827" y="157" text-anchor="middle" font-size="11" fill="#262124">Probabilitas + CPU ms</text>
+
+  <line x1="197" y1="130" x2="230" y2="130" stroke="#722F37" stroke-width="2"/>
+  <line x1="415" y1="130" x2="448" y2="130" stroke="#722F37" stroke-width="2"/>
+  <line x1="693" y1="130" x2="726" y2="130" stroke="#722F37" stroke-width="2"/>
+</svg>

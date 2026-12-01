@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="830" viewBox="0 0 1160 830" role="img" aria-labelledby="title desc">
+  <title id="title">Pipeline inferensi model</title>
+  <desc id="desc">Server membersihkan bahan dan instruksi, menyusun teks E3, lalu menjalankan adapter yang diminta secara berurutan pada CPU dengan artefak yang diverifikasi. Keluaran berisi kelas, probabilitas, dan metadata waktu.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#3b5d5b"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="830" fill="#ffffff"/>
+  <g font-family="Aptos, Segoe UI, Arial, sans-serif">
+    <line x1="44" y1="86" x2="1116" y2="86" stroke="#9aaea7" stroke-width="1.4"/>
+    <text x="44" y="60" font-size="35" font-weight="700" text-anchor="start" fill="#14282b">Pipeline inferensi model</text>
+  <path d="M355 184 L406 184" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M751 184 L776 184" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M948 244 L948 273 L580 273 L580 305" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M829 367 L878 367" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M580 426 L580 458 L212 458 L212 490" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M580 426 L580 490" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M580 426 L580 458 L947 458 L947 490" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M212 635 L212 661 L579 661 L579 691" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M579 635 L579 691" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <path d="M947 635 L947 661 L579 661 L579 691" fill="none" stroke="#3b5d5b" stroke-width="1.65" marker-end="url(#arrow)"/>
+  <g data-box="source" data-bounds="44,126,309,116">
+    <rect x="44" y="126" width="309" height="116" rx="6" fill="#f5f7f6" stroke="#516664" stroke-width="1.5"/>
+    <text x="198.5" y="170" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Isian resep</text>
+    <text x="198.5" y="197" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Bahan dan instruksi</text>
+    <text x="198.5" y="220" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Nama hanya metadata tampilan</text>
+  </g>
+  <g data-box="clean" data-bounds="410,126,339,116">
+    <rect x="410" y="126" width="339" height="116" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="579.5" y="158.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Normalisasi dan validasi</text>
+    <text x="579.5" y="185.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">NFKC, hapus U+200B, U+200C,</text>
+    <text x="579.5" y="208.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">U+200D, U+FEFF, lalu rapikan spasi</text>
+    <text x="579.5" y="231.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Tolak bahan atau instruksi kosong</text>
+  </g>
+  <g data-box="format" data-bounds="780,126,336,116">
+    <rect x="780" y="126" width="336" height="116" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="948" y="170" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Susun satu teks E3</text>
+    <text x="948" y="197" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Bahan: {ingredient} Instruksi: {instruction}</text>
+    <text x="948" y="220" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Pertahankan ekspresi durasi</text>
+  </g>
+  <g data-box="registry" data-bounds="333,309,494,115">
+    <rect x="333" y="309" width="494" height="115" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="580" y="352.5" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Registry dan satu slot inferensi CPU</text>
+    <text x="580" y="379.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Muat model terpilih sekali, dengan lock per model</text>
+    <text x="580" y="402.5" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Verifikasi manifest asli dan entri sebelum load</text>
+  </g>
+  <g data-box="busy" data-bounds="882,324,234,85">
+    <rect x="882" y="324" width="234" height="85" rx="6" fill="#f8edeb" stroke="#824b47" stroke-width="1.5"/>
+    <text x="999" y="364" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">Slot sedang sibuk</text>
+    <text x="999" y="391" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">HTTP 429 RESOURCE_LIMIT</text>
+  </g>
+  <g data-box="tfidf" data-bounds="44,494,337,139">
+    <rect x="44" y="494" width="337" height="139" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="212.5" y="538" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">TF-IDF + LR</text>
+    <text x="212.5" y="565" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Pipeline scikit-learn ekspor</text>
+    <text x="212.5" y="588" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">predict + predict_proba</text>
+    <text x="212.5" y="611" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Urutkan probabilitas via classes_</text>
+  </g>
+  <g data-box="bilstm" data-bounds="411,494,337,139">
+    <rect x="411" y="494" width="337" height="139" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="579.5" y="538" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">BiLSTM E3, seed 42</text>
+    <text x="579.5" y="565" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Regex asli, casefold dan vocabulary</text>
+    <text x="579.5" y="588" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Maks. 351 token, panjang sekuens efektif</text>
+    <text x="579.5" y="611" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">PyTorch CPU dalam mode inferensi</text>
+  </g>
+  <g data-box="bert" data-bounds="779,494,337,139">
+    <rect x="779" y="494" width="337" height="139" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="947.5" y="538" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">IndoBERT E3, seed 42</text>
+    <text x="947.5" y="565" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Tokenizer lokal, maks. 384 token</text>
+    <text x="947.5" y="588" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Transformers offline dalam mode inferensi</text>
+    <text x="947.5" y="611" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">PyTorch CPU</text>
+  </g>
+  <g data-box="prediction" data-bounds="323,695,514,81">
+    <rect x="323" y="695" width="514" height="81" rx="6" fill="#e8f1ed" stroke="#285b50" stroke-width="1.5"/>
+    <text x="580" y="733" font-size="21" font-weight="650" text-anchor="middle" fill="#14282b">0 Fast · 1 Medium · 2 Slow</text>
+    <text x="580" y="760" font-size="17" font-weight="400" text-anchor="middle" fill="#34494b">Probabilitas, waktu CPU, inisialisasi dan tanda pemotongan</text>
+  </g>
+  <text x="755" y="446" font-size="16" font-weight="600" text-anchor="middle" fill="#34494b" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Jalankan model terpilih secara berurutan</text>
+  <line x1="44" y1="789" x2="1116" y2="789" stroke="#9aaea7" stroke-width="1.2"/>
+  <text x="44" y="816" font-size="16" font-weight="400" text-anchor="start" fill="#34494b">Model neural memakai eval() dan torch.inference_mode(). Tiga logits dipetakan dengan argmax dan softmax.</text>
+  </g>
+</svg>

@@ -1,0 +1,802 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "<workspace>\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "<workspace>\\frontend\\playwright.config.ts",
+      "--reporter",
+      "list,json",
+      "--output",
+      "<workspace>\\work\\research-handover\\browser-check\\test-artifacts"
+    ],
+    "configFile": "<workspace>\\frontend\\playwright.config.ts",
+    "rootDir": "<workspace>/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<workspace>/work/research-handover/browser-check/test-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "<workspace>/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 110000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "<workspace>\\frontend\\e2e",
+        "snapshotDir": "<workspace>\\frontend\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 110000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5173",
+          "channel": "chrome",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "cooktime.spec.ts",
+      "file": "cooktime.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "navigation, mobile menu, and not found",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10593,
+                  "error": {
+                    "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    8 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n      - unexpected value \"KenaliDurasiMemasak.\"\n",
+                    "stack": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    8 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n      - unexpected value \"KenaliDurasiMemasak.\"\n\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:20:54",
+                    "location": {
+                      "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                      "column": 54,
+                      "line": 20
+                    },
+                    "snippet": "  18 | test('navigation, mobile menu, and not found', async ({page}) => {\n  19 |   await page.goto('/')\n> 20 |   await expect(page.getByRole('heading', {level:1})).toHaveText(routes[0].title)\n     |                                                      ^\n  21 |   await page.getByRole('link',{name:'Analisis resep',exact:true}).last().click()\n  22 |   await expect(page).toHaveURL(/\\/analyze$/)\n  23 |   await page.getByRole('navigation',{name:'Navigasi utama'}).getByText('Hasil Penelitian').click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 54,
+                        "line": 20
+                      },
+                      "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    8 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n      - unexpected value \"KenaliDurasiMemasak.\"\n\n\n  18 | test('navigation, mobile menu, and not found', async ({page}) => {\n  19 |   await page.goto('/')\n> 20 |   await expect(page.getByRole('heading', {level:1})).toHaveText(routes[0].title)\n     |                                                      ^\n  21 |   await page.getByRole('link',{name:'Analisis resep',exact:true}).last().click()\n  22 |   await expect(page).toHaveURL(/\\/analyze$/)\n  23 |   await page.getByRole('navigation',{name:'Navigasi utama'}).getByText('Hasil Penelitian').click()\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:20:54"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:27:41.982Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-navigation-mobile-menu-and-not-found\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-navigation-mobile-menu-and-not-found\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-navigation-mobile-menu-and-not-found\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                    "column": 54,
+                    "line": 20
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-37372ba32779ed6e7a89",
+          "file": "cooktime.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "real prediction, probabilities, single-model input, length and reset",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5036,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:28:35.582Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-aae00c811baad8318439",
+          "file": "cooktime.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "recipe display name does not change real prediction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 111,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:28:54.783Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-90972a9ffb6f95fec913",
+          "file": "cooktime.spec.ts",
+          "line": 96,
+          "column": 1
+        },
+        {
+          "title": "renders model disagreement from real predictions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2624,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:28:54.917Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-2b0bb84913ee3b1acd36",
+          "file": "cooktime.spec.ts",
+          "line": 111,
+          "column": 1
+        },
+        {
+          "title": "network failure and duplicate submission",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5888,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:28:57.570Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-4ee0abfb6d10b049d31e",
+          "file": "cooktime.spec.ts",
+          "line": 137,
+          "column": 1
+        },
+        {
+          "title": "research uses all real sections and methodology loads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17590,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:29:03.497Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-019b33c0e9171102ffaf",
+          "file": "cooktime.spec.ts",
+          "line": 154,
+          "column": 1
+        },
+        {
+          "title": "four routes and no page overflow at width 360",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6855,
+                  "error": {
+                    "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n",
+                    "stack": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:189:57",
+                    "location": {
+                      "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                      "column": 57,
+                      "line": 189
+                    },
+                    "snippet": "  187 |     for (const route of routes) {\n  188 |       await page.goto(route.path)\n> 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                         ^\n  190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})\n  191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)\n  192 |       expect(overflow, route.path).toBe(false)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 57,
+                        "line": 189
+                      },
+                      "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n\n  187 |     for (const route of routes) {\n  188 |       await page.goto(route.path)\n> 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                         ^\n  190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})\n  191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)\n  192 |       expect(overflow, route.path).toBe(false)\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:189:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:29:21.133Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-360\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-360\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-360\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                    "column": 57,
+                    "line": 189
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-8984be5feda5a90400e9",
+          "file": "cooktime.spec.ts",
+          "line": 185,
+          "column": 3
+        },
+        {
+          "title": "four routes and no page overflow at width 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7253,
+                  "error": {
+                    "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    13 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n",
+                    "stack": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    13 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:189:57",
+                    "location": {
+                      "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                      "column": 57,
+                      "line": 189
+                    },
+                    "snippet": "  187 |     for (const route of routes) {\n  188 |       await page.goto(route.path)\n> 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                         ^\n  190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})\n  191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)\n  192 |       expect(overflow, route.path).toBe(false)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 57,
+                        "line": 189
+                      },
+                      "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    13 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n\n  187 |     for (const route of routes) {\n  188 |       await page.goto(route.path)\n> 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                         ^\n  190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})\n  191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)\n  192 |       expect(overflow, route.path).toBe(false)\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:189:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:29:39.299Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-390\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-390\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-390\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                    "column": 57,
+                    "line": 189
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-c0e78ace01654c85f06f",
+          "file": "cooktime.spec.ts",
+          "line": 185,
+          "column": 3
+        },
+        {
+          "title": "four routes and no page overflow at width 768",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9142,
+                  "error": {
+                    "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n",
+                    "stack": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:189:57",
+                    "location": {
+                      "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                      "column": 57,
+                      "line": 189
+                    },
+                    "snippet": "  187 |     for (const route of routes) {\n  188 |       await page.goto(route.path)\n> 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                         ^\n  190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})\n  191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)\n  192 |       expect(overflow, route.path).toBe(false)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 57,
+                        "line": 189
+                      },
+                      "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n\n  187 |     for (const route of routes) {\n  188 |       await page.goto(route.path)\n> 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                         ^\n  190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})\n  191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)\n  192 |       expect(overflow, route.path).toBe(false)\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:189:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:29:54.628Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-768\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-768\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-768\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                    "column": 57,
+                    "line": 189
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-25a10f80c9dc57c8aa1f",
+          "file": "cooktime.spec.ts",
+          "line": 185,
+          "column": 3
+        },
+        {
+          "title": "four routes and no page overflow at width 1024",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8975,
+                  "error": {
+                    "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    13 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n",
+                    "stack": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    13 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:189:57",
+                    "location": {
+                      "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                      "column": 57,
+                      "line": 189
+                    },
+                    "snippet": "  187 |     for (const route of routes) {\n  188 |       await page.goto(route.path)\n> 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                         ^\n  190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})\n  191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)\n  192 |       expect(overflow, route.path).toBe(false)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 57,
+                        "line": 189
+                      },
+                      "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    13 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n\n  187 |     for (const route of routes) {\n  188 |       await page.goto(route.path)\n> 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                         ^\n  190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})\n  191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)\n  192 |       expect(overflow, route.path).toBe(false)\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:189:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:30:13.450Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-1024\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-1024\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-1024\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                    "column": 57,
+                    "line": 189
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-436418d6b91b118f7060",
+          "file": "cooktime.spec.ts",
+          "line": 185,
+          "column": 3
+        },
+        {
+          "title": "four routes and no page overflow at width 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21561,
+                  "error": {
+                    "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    13 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n",
+                    "stack": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    13 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:189:57",
+                    "location": {
+                      "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                      "column": 57,
+                      "line": 189
+                    },
+                    "snippet": "  187 |     for (const route of routes) {\n  188 |       await page.goto(route.path)\n> 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                         ^\n  190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})\n  191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)\n  192 |       expect(overflow, route.path).toBe(false)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 57,
+                        "line": 189
+                      },
+                      "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    13 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n\n  187 |     for (const route of routes) {\n  188 |       await page.goto(route.path)\n> 189 |       await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                         ^\n  190 |       if (route.slug === 'research') await expect(page.getByText(/1[.,]400/).first()).toBeVisible({timeout:20000})\n  191 |       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)\n  192 |       expect(overflow, route.path).toBe(false)\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:189:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:30:55.593Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-1440\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-1440\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-four-routes-and-no-page-overflow-at-width-1440\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                    "column": 57,
+                    "line": 189
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-8394c280440bb2ba8cd2",
+          "file": "cooktime.spec.ts",
+          "line": 185,
+          "column": 3
+        },
+        {
+          "title": "keyboard, focus and automated WCAG rules",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 110000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7660,
+                  "error": {
+                    "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n",
+                    "stack": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:211:55",
+                    "location": {
+                      "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                      "column": 55,
+                      "line": 211
+                    },
+                    "snippet": "  209 |   for (const route of routes) {\n  210 |     await page.goto(route.path)\n> 211 |     await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                       ^\n  212 |     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()\n  213 |     expect(results.violations.map(({id,nodes}) => ({id,targets:nodes.map(({target}) => target)})), route.path).toEqual([])\n  214 |   }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                        "column": 55,
+                        "line": 211
+                      },
+                      "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('heading', { level: 1 })\nExpected pattern: /Kenali durasi/\nReceived string:  \"KenaliDurasiMemasak.\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveText\" getByRole('heading', { level: 1 }) with timeout 5000ms\n  - waiting for getByRole('heading', { level: 1 })\n    14 × locator resolved to <h1 class=\"gsap-hero-item\">…</h1>\n       - unexpected value \"KenaliDurasiMemasak.\"\n\n\n  209 |   for (const route of routes) {\n  210 |     await page.goto(route.path)\n> 211 |     await expect(page.getByRole('heading',{level:1})).toHaveText(route.title)\n      |                                                       ^\n  212 |     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()\n  213 |     expect(results.violations.map(({id,nodes}) => ({id,targets:nodes.map(({target}) => target)})), route.path).toEqual([])\n  214 |   }\n    at <workspace>\\frontend\\e2e\\cooktime.spec.ts:211:55"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T05:31:54.514Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-keyboard-focus-and-automated-WCAG-rules\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-keyboard-focus-and-automated-WCAG-rules\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "<workspace>\\work\\research-handover\\browser-check\\test-artifacts\\cooktime-keyboard-focus-and-automated-WCAG-rules\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<workspace>\\frontend\\e2e\\cooktime.spec.ts",
+                    "column": 55,
+                    "line": 211
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc882167c7b32e838074-b451bd707b7c24280dbb",
+          "file": "cooktime.spec.ts",
+          "line": 198,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T05:27:38.519Z",
+    "duration": 275050.86699999997,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,1133 @@
+{
+  "smoke": {
+    "sederhana": {
+      "http": 200,
+      "elapsed_ms": 117250.60069999017,
+      "bytes": 1656,
+      "payload": {
+        "request_id": "05bfc7dd38424a19a3e3f3ddc7d4a777",
+        "recipe_name": null,
+        "status": "success",
+        "results": [
+          {
+            "model_id": "tfidf_lr",
+            "display_name": "TF-IDF + LR",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.6218295751786922
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.240394329726214
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.1377760950950937
+              }
+            ],
+            "inference_time_ms": 10.415400000056252,
+            "initialization_time_ms": 6122.558000002755,
+            "input_truncated": null,
+            "deployment_seed": null
+          },
+          {
+            "model_id": "bilstm",
+            "display_name": "BiLSTM",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.8227823376655579
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.15844066441059113
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.018777087330818176
+              }
+            ],
+            "inference_time_ms": 398.84280000114813,
+            "initialization_time_ms": 8194.675200007623,
+            "input_truncated": false,
+            "deployment_seed": 42
+          },
+          {
+            "model_id": "indobert",
+            "display_name": "IndoBERT",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.9410849213600159
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.056212086230516434
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.002702964935451746
+              }
+            ],
+            "inference_time_ms": 278.1563000025926,
+            "initialization_time_ms": 101688.41440000688,
+            "input_truncated": false,
+            "deployment_seed": 42
+          }
+        ],
+        "warnings": [],
+        "processing_time_ms": 116725.38519999944
+      }
+    },
+    "bertahap": {
+      "http": 200,
+      "elapsed_ms": 111.19709999184124,
+      "bytes": 1614,
+      "payload": {
+        "request_id": "7e8c520f45e94cbf971d9420a832bee4",
+        "recipe_name": null,
+        "status": "success",
+        "results": [
+          {
+            "model_id": "tfidf_lr",
+            "display_name": "TF-IDF + LR",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.4052560599126035
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.3399470856808416
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.2547968544065548
+              }
+            ],
+            "inference_time_ms": 2.9479999939212576,
+            "initialization_time_ms": null,
+            "input_truncated": null,
+            "deployment_seed": null
+          },
+          {
+            "model_id": "bilstm",
+            "display_name": "BiLSTM",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.5915374159812927
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.32430604100227356
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.08415661752223969
+              }
+            ],
+            "inference_time_ms": 4.066800000146031,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          },
+          {
+            "model_id": "indobert",
+            "display_name": "IndoBERT",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.8215595483779907
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.1756787747144699
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.0027616226579993963
+              }
+            ],
+            "inference_time_ms": 98.99310000764672,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          }
+        ],
+        "warnings": [],
+        "processing_time_ms": 108.07529999874532
+      }
+    },
+    "lambat": {
+      "http": 200,
+      "elapsed_ms": 88.10280000034254,
+      "bytes": 1605,
+      "payload": {
+        "request_id": "3090b5ca16964c4d9a83fd929c8757d5",
+        "recipe_name": null,
+        "status": "success",
+        "results": [
+          {
+            "model_id": "tfidf_lr",
+            "display_name": "TF-IDF + LR",
+            "status": "success",
+            "predicted_class_id": 2,
+            "predicted_class": "Slow",
+            "duration_range": ">60 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.13538258332357372
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.22851643146515793
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.6361009852112682
+              }
+            ],
+            "inference_time_ms": 2.9177999967942014,
+            "initialization_time_ms": null,
+            "input_truncated": null,
+            "deployment_seed": null
+          },
+          {
+            "model_id": "bilstm",
+            "display_name": "BiLSTM",
+            "status": "success",
+            "predicted_class_id": 2,
+            "predicted_class": "Slow",
+            "duration_range": ">60 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.06377065926790237
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.2890610694885254
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.6471683382987976
+              }
+            ],
+            "inference_time_ms": 2.937400000519119,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          },
+          {
+            "model_id": "indobert",
+            "display_name": "IndoBERT",
+            "status": "success",
+            "predicted_class_id": 2,
+            "predicted_class": "Slow",
+            "duration_range": ">60 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.0404665470123291
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.4057491719722748
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.5537843108177185
+              }
+            ],
+            "inference_time_ms": 77.76070000545587,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          }
+        ],
+        "warnings": [],
+        "processing_time_ms": 85.23460000287741
+      }
+    },
+    "tanpa-durasi": {
+      "http": 200,
+      "elapsed_ms": 110.53330000140704,
+      "bytes": 1616,
+      "payload": {
+        "request_id": "497608f5b8164c70967c85c8daf3466c",
+        "recipe_name": null,
+        "status": "success",
+        "results": [
+          {
+            "model_id": "tfidf_lr",
+            "display_name": "TF-IDF + LR",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.5937585148784207
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.2598859641735581
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.14635552094802123
+              }
+            ],
+            "inference_time_ms": 2.7874000079464167,
+            "initialization_time_ms": null,
+            "input_truncated": null,
+            "deployment_seed": null
+          },
+          {
+            "model_id": "bilstm",
+            "display_name": "BiLSTM",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.7353445887565613
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.2133464217185974
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.0513090156018734
+              }
+            ],
+            "inference_time_ms": 2.0115000079385936,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          },
+          {
+            "model_id": "indobert",
+            "display_name": "IndoBERT",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.8820584416389465
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.11614176630973816
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.0017997464165091515
+              }
+            ],
+            "inference_time_ms": 100.93529999721795,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          }
+        ],
+        "warnings": [],
+        "processing_time_ms": 107.50959999859333
+      }
+    },
+    "durasi-eksplisit": {
+      "http": 200,
+      "elapsed_ms": 121.0813999932725,
+      "bytes": 1717,
+      "payload": {
+        "request_id": "bee20e8c1c134719b9c7bcecf3c30186",
+        "recipe_name": null,
+        "status": "success",
+        "results": [
+          {
+            "model_id": "tfidf_lr",
+            "display_name": "TF-IDF + LR",
+            "status": "success",
+            "predicted_class_id": 1,
+            "predicted_class": "Medium",
+            "duration_range": ">30 hingga 60 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.2712479479905601
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.46193113288993104
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.26682091911950884
+              }
+            ],
+            "inference_time_ms": 2.723199999309145,
+            "initialization_time_ms": null,
+            "input_truncated": null,
+            "deployment_seed": null
+          },
+          {
+            "model_id": "bilstm",
+            "display_name": "BiLSTM",
+            "status": "success",
+            "predicted_class_id": 1,
+            "predicted_class": "Medium",
+            "duration_range": ">30 hingga 60 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.1527181714773178
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.4336453676223755
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.41363638639450073
+              }
+            ],
+            "inference_time_ms": 1.240099998540245,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          },
+          {
+            "model_id": "indobert",
+            "display_name": "IndoBERT",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.7315828800201416
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.26479074358940125
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.0036263049114495516
+              }
+            ],
+            "inference_time_ms": 112.96510000829585,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          }
+        ],
+        "warnings": [
+          {
+            "code": "MODEL_DISAGREEMENT",
+            "message": "Model memberikan kategori yang berbeda."
+          }
+        ],
+        "processing_time_ms": 118.37820000073407
+      }
+    },
+    "teks-panjang": {
+      "http": 200,
+      "elapsed_ms": 519.807699994999,
+      "bytes": 1691,
+      "payload": {
+        "request_id": "0039c250a72c48fbb6946a5455fd715c",
+        "recipe_name": null,
+        "status": "success",
+        "results": [
+          {
+            "model_id": "tfidf_lr",
+            "display_name": "TF-IDF + LR",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.4826161475846828
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.33328740445169125
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.1840964479636259
+              }
+            ],
+            "inference_time_ms": 4.10780000675004,
+            "initialization_time_ms": null,
+            "input_truncated": null,
+            "deployment_seed": null
+          },
+          {
+            "model_id": "bilstm",
+            "display_name": "BiLSTM",
+            "status": "success",
+            "predicted_class_id": 2,
+            "predicted_class": "Slow",
+            "duration_range": ">60 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.280345618724823
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.32777202129364014
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.39188235998153687
+              }
+            ],
+            "inference_time_ms": 22.672499995678663,
+            "initialization_time_ms": null,
+            "input_truncated": true,
+            "deployment_seed": 42
+          },
+          {
+            "model_id": "indobert",
+            "display_name": "IndoBERT",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.9506710171699524
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.047584936022758484
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.0017439983785152435
+              }
+            ],
+            "inference_time_ms": 469.3187999946531,
+            "initialization_time_ms": null,
+            "input_truncated": true,
+            "deployment_seed": 42
+          }
+        ],
+        "warnings": [
+          {
+            "code": "MODEL_DISAGREEMENT",
+            "message": "Model memberikan kategori yang berbeda."
+          }
+        ],
+        "processing_time_ms": 517.2567999979947
+      }
+    }
+  },
+  "warm": [
+    {
+      "http": 200,
+      "elapsed_ms": 83.56739999726415,
+      "bytes": 1614,
+      "payload": {
+        "request_id": "eb4e9a67ace84291a60dd35d634d6fd2",
+        "recipe_name": null,
+        "status": "success",
+        "results": [
+          {
+            "model_id": "tfidf_lr",
+            "display_name": "TF-IDF + LR",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.6218295751786922
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.240394329726214
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.1377760950950937
+              }
+            ],
+            "inference_time_ms": 1.6834999987622723,
+            "initialization_time_ms": null,
+            "input_truncated": null,
+            "deployment_seed": null
+          },
+          {
+            "model_id": "bilstm",
+            "display_name": "BiLSTM",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.8227823376655579
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.15844066441059113
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.018777087330818176
+              }
+            ],
+            "inference_time_ms": 1.1280999897280708,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          },
+          {
+            "model_id": "indobert",
+            "display_name": "IndoBERT",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.9410849213600159
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.056212086230516434
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.002702964935451746
+              }
+            ],
+            "inference_time_ms": 58.38529999891762,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          }
+        ],
+        "warnings": [],
+        "processing_time_ms": 64.3123000045307
+      }
+    },
+    {
+      "http": 200,
+      "elapsed_ms": 85.74819999921601,
+      "bytes": 1614,
+      "payload": {
+        "request_id": "ccd9fe07b6564f25855f8ce3cbacdf72",
+        "recipe_name": null,
+        "status": "success",
+        "results": [
+          {
+            "model_id": "tfidf_lr",
+            "display_name": "TF-IDF + LR",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.6218295751786922
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.240394329726214
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.1377760950950937
+              }
+            ],
+            "inference_time_ms": 2.4002999998629093,
+            "initialization_time_ms": null,
+            "input_truncated": null,
+            "deployment_seed": null
+          },
+          {
+            "model_id": "bilstm",
+            "display_name": "BiLSTM",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.8227823376655579
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.15844066441059113
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.018777087330818176
+              }
+            ],
+            "inference_time_ms": 2.3612000077264383,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          },
+          {
+            "model_id": "indobert",
+            "display_name": "IndoBERT",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.9410849213600159
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.056212086230516434
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.002702964935451746
+              }
+            ],
+            "inference_time_ms": 76.31090001086704,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          }
+        ],
+        "warnings": [],
+        "processing_time_ms": 82.3889000021154
+      }
+    },
+    {
+      "http": 200,
+      "elapsed_ms": 76.06510000186972,
+      "bytes": 1613,
+      "payload": {
+        "request_id": "25a378290b894d59a4d60910e73c5185",
+        "recipe_name": null,
+        "status": "success",
+        "results": [
+          {
+            "model_id": "tfidf_lr",
+            "display_name": "TF-IDF + LR",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.6218295751786922
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.240394329726214
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.1377760950950937
+              }
+            ],
+            "inference_time_ms": 2.20239999180194,
+            "initialization_time_ms": null,
+            "input_truncated": null,
+            "deployment_seed": null
+          },
+          {
+            "model_id": "bilstm",
+            "display_name": "BiLSTM",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.8227823376655579
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.15844066441059113
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.018777087330818176
+              }
+            ],
+            "inference_time_ms": 1.0169000015594065,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          },
+          {
+            "model_id": "indobert",
+            "display_name": "IndoBERT",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.9410849213600159
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.056212086230516434
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.002702964935451746
+              }
+            ],
+            "inference_time_ms": 68.58180000563152,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          }
+        ],
+        "warnings": [],
+        "processing_time_ms": 72.93950000894256
+      }
+    },
+    {
+      "http": 200,
+      "elapsed_ms": 70.44179999502376,
+      "bytes": 1615,
+      "payload": {
+        "request_id": "25c7f085a56f4f439b3d77b77c799d04",
+        "recipe_name": null,
+        "status": "success",
+        "results": [
+          {
+            "model_id": "tfidf_lr",
+            "display_name": "TF-IDF + LR",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.6218295751786922
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.240394329726214
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.1377760950950937
+              }
+            ],
+            "inference_time_ms": 1.4991999923950061,
+            "initialization_time_ms": null,
+            "input_truncated": null,
+            "deployment_seed": null
+          },
+          {
+            "model_id": "bilstm",
+            "display_name": "BiLSTM",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.8227823376655579
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.15844066441059113
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.018777087330818176
+              }
+            ],
+            "inference_time_ms": 0.9694999898783863,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          },
+          {
+            "model_id": "indobert",
+            "display_name": "IndoBERT",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.9410849213600159
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.056212086230516434
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.002702964935451746
+              }
+            ],
+            "inference_time_ms": 65.06660000013653,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          }
+        ],
+        "warnings": [],
+        "processing_time_ms": 68.51700000697747
+      }
+    },
+    {
+      "http": 200,
+      "elapsed_ms": 68.72650000150315,
+      "bytes": 1615,
+      "payload": {
+        "request_id": "725874dcdaeb40b6a4f1098cad848667",
+        "recipe_name": null,
+        "status": "success",
+        "results": [
+          {
+            "model_id": "tfidf_lr",
+            "display_name": "TF-IDF + LR",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.6218295751786922
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.240394329726214
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.1377760950950937
+              }
+            ],
+            "inference_time_ms": 2.7139000012539327,
+            "initialization_time_ms": null,
+            "input_truncated": null,
+            "deployment_seed": null
+          },
+          {
+            "model_id": "bilstm",
+            "display_name": "BiLSTM",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.8227823376655579
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.15844066441059113
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.018777087330818176
+              }
+            ],
+            "inference_time_ms": 1.3715000095544383,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          },
+          {
+            "model_id": "indobert",
+            "display_name": "IndoBERT",
+            "status": "success",
+            "predicted_class_id": 0,
+            "predicted_class": "Fast",
+            "duration_range": "≤30 menit",
+            "probabilities": [
+              {
+                "class_id": 0,
+                "class_name": "Fast",
+                "probability": 0.9410849213600159
+              },
+              {
+                "class_id": 1,
+                "class_name": "Medium",
+                "probability": 0.056212086230516434
+              },
+              {
+                "class_id": 2,
+                "class_name": "Slow",
+                "probability": 0.002702964935451746
+              }
+            ],
+            "inference_time_ms": 60.733199992682785,
+            "initialization_time_ms": null,
+            "input_truncated": false,
+            "deployment_seed": 42
+          }
+        ],
+        "warnings": [],
+        "processing_time_ms": 66.2886000063736
+      }
+    }
+  ],
+  "concurrency_http": [
+    200,
+    429,
+    429
+  ],
+  "warm_median_ms": 76.06510000186972
+}

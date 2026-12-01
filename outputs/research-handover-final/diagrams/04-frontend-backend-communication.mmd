@@ -1,0 +1,27 @@
+---
+title: Komunikasi frontend dan backend
+config:
+  theme: base
+  sequence:
+    showSequenceNumbers: false
+    mirrorActors: false
+---
+sequenceDiagram
+    accTitle: Komunikasi frontend dan backend
+    accDescr: Analyzer membaca metadata model lalu mengirim JSON prediksi. FastAPI menjalankan registry hanya sesudah validasi dan mengembalikan hasil berhasil, hasil sebagian berhasil, atau galat HTTP yang disanitasi.
+    participant client as Analyzer / klien API
+    participant local as Rute HTTP lokal
+    participant api as FastAPI
+    participant registry as Registry model CPU
+    client->>local: GET /api/v1/models
+    local->>api: Teruskan GET metadata
+    api-->>local: 200 · metadata dan status
+    local-->>client: Tampilkan status kesiapan
+    client->>local: POST /api/v1/predict
+    local->>api: JSON resep dan ID model
+    api->>registry: Inferensi setelah validasi
+    registry-->>api: Hasil per model atau slot sibuk
+    api-->>local: 200 atau galat HTTP
+    local-->>client: JSON sukses, parsial, atau galat
+    %% Rute lokal memakai proxy Vite saat pengembangan. Paket Windows mengarahkan request same-origin langsung ke FastAPI.
+    %% Galat prediksi yang ditangani meliputi 400, 413, 422, 429, 500 dan 503. Respons menyertakan X-Request-ID.

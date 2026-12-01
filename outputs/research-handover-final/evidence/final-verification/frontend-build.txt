@@ -1,0 +1,30 @@
+
+> cooktime-ai@1.0.0 build
+> tsc --noEmit && vite build --outDir ../work/final-targeted/build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 3221 modules transformed.
+
+(!) outDir <workspace>\work\final-targeted\build is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../work/final-targeted/build/index.html                                          0.59 kB │ gzip:   0.37 kB
+../work/final-targeted/build/assets/sora-latin-ext-wght-normal-CawQDOvP.woff2   15.54 kB
+../work/final-targeted/build/assets/sora-latin-wght-normal-DdqRvwsR.woff2       33.65 kB
+../work/final-targeted/build/assets/research-v_BbW34U.css                        8.84 kB │ gzip:   2.38 kB
+../work/final-targeted/build/assets/index-DTVSGSRK.css                          21.32 kB │ gzip:   5.71 kB
+../work/final-targeted/build/assets/research-D6zaNHZJ.js                         0.65 kB │ gzip:   0.41 kB
+../work/final-targeted/build/assets/Methodology-CEvRI1N-.js                      8.37 kB │ gzip:   2.95 kB
+../work/final-targeted/build/assets/Research-CVjUA8M4.js                       400.14 kB │ gzip: 115.43 kB
+../work/final-targeted/build/assets/index-CAwnVxBX.js                          539.91 kB │ gzip: 183.28 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.19s
+EXIT_CODE=0

@@ -1,0 +1,33 @@
+---
+title: Arsitektur sistem CookTime AI
+config:
+  theme: base
+  flowchart:
+    htmlLabels: false
+    curve: linear
+  themeVariables:
+    fontFamily: Arial
+    lineColor: "#3b5d5b"
+    textColor: "#14282b"
+---
+flowchart TB
+    accTitle: Arsitektur sistem CookTime AI
+    accDescr: Aplikasi browser mengakses FastAPI. Layanan prediksi memakai registry model CPU dan artefak lokal, sedangkan layanan data riset menyajikan agregat melalui jalur terpisah.
+    %% Pengembangan memakai proxy Vite :5173 → FastAPI :8000. Paket Windows menyajikan aset dan API dari origin lokal yang sama.
+    browser["Aplikasi browser<br/>React, TypeScript, React Router dan Vite<br/>Tailwind CSS, Recharts, Sora, GSAP dan Motion"]:::core
+    api["FastAPI dan Uvicorn<br/>API JSON /api/v1 dengan Pydantic<br/>Satu proses lokal pada antarmuka loopback"]:::core
+    compute["Prediksi resep<br/>Validasi dan preprocessing E3<br/>Registry lazy dengan satu slot CPU"]:::core
+    research["Layanan agregat riset<br/>ResearchData pada proyek sumber<br/>ResearchSnapshot pada paket Windows"]:::core
+    metadata["Health dan metadata model<br/>GET /health dan GET /models<br/>Melaporkan status tanpa memuat model"]:::neutral
+    weights["Artefak model lokal<br/>TF-IDF + LR, BiLSTM dan IndoBERT<br/>Hash SHA-256 diverifikasi sebelum load"]:::source
+    data["Sumber agregat lokal<br/>CSV/JSON terverifikasi pada proyek<br/>Snapshot JSON pada paket Windows"]:::source
+    browser <-->|"REST JSON"| api
+    api -->|"POST /predict"| compute
+    api -->|"GET /research/*"| research
+    api -->|"GET /health dan GET /models"| metadata
+    compute -->|"Baca saat model pertama diminta"| weights
+    research -->|"Baca sumber lokal sesuai mode"| data
+    classDef core fill:#e8f1ed,stroke:#285b50,color:#14282b
+    classDef neutral fill:#f5f7f6,stroke:#516664,color:#14282b
+    classDef source fill:#fbf4e4,stroke:#76623e,color:#14282b
+    classDef error fill:#f8edeb,stroke:#824b47,color:#14282b

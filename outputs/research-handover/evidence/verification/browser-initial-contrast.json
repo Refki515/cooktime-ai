@@ -1,0 +1,621 @@
+{
+  "browser": "Google Chrome",
+  "browser_version": "158.0.8127.38",
+  "test_base": "http://127.0.0.1:5173",
+  "device_scale_factor": 2,
+  "reduced_motion": "reduce",
+  "capture_mode": "Tampilan aplikasi aktual; viewport atau panel aplikasi tanpa elemen browser.",
+  "pictures": [
+    {
+      "file": "01-landing-page.png",
+      "route": "/",
+      "width_px": 2880,
+      "height_px": 2000,
+      "note": "Beranda aktual dengan foto editorial dan ringkasan dari API."
+    },
+    {
+      "file": "02-recipe-analyzer.png",
+      "route": "/analyze",
+      "width_px": 2880,
+      "height_px": 2000,
+      "note": "Form sebelum resep dimasukkan."
+    },
+    {
+      "file": "03-tiga-prediksi-model.png",
+      "route": "/analyze",
+      "width_px": 1136,
+      "height_px": 1824,
+      "note": "Resep demo bawaan, prediksi dari tiga model lokal."
+    },
+    {
+      "file": "04-model-disagreement.png",
+      "route": "/analyze",
+      "width_px": 1136,
+      "height_px": 1990,
+      "note": "Hasil aktual dari resep demonstrasi yang memicu perbedaan kelas."
+    },
+    {
+      "file": "05-dashboard-penelitian.png",
+      "route": "/research",
+      "width_px": 2880,
+      "height_px": 2000,
+      "note": "Tampilan atas dan bagian dataset."
+    },
+    {
+      "file": "06-perbandingan-performa.png",
+      "route": "/research#performa",
+      "width_px": 1966,
+      "height_px": 1158,
+      "note": "Hasil E3 held-out dengan agregasi sesuai tabel."
+    },
+    {
+      "file": "07-confusion-matrix.png",
+      "route": "/research#matriks",
+      "width_px": 964,
+      "height_px": 1338,
+      "note": "Matriks model yang dipilih secara default."
+    },
+    {
+      "file": "08-ablation-study.png",
+      "route": "/research#ablation",
+      "width_px": 964,
+      "height_px": 1546,
+      "note": "Ablation E1–E3 pada held-out test."
+    },
+    {
+      "file": "09-temporal-robustness.png",
+      "route": "/research#temporal",
+      "width_px": 964,
+      "height_px": 1830,
+      "note": "Held-out, cakupan awal seluruh split."
+    },
+    {
+      "file": "10-bootstrap-intervals.png",
+      "route": "/research#bootstrap",
+      "width_px": 1966,
+      "height_px": 2824,
+      "note": "Grafik 19 interval kepercayaan bootstrap 95%."
+    },
+    {
+      "file": "11-computational-efficiency.png",
+      "route": "/research#efisiensi",
+      "width_px": 1966,
+      "height_px": 1452,
+      "note": "Benchmark riset dengan perangkat dan ukuran batch yang tertera."
+    },
+    {
+      "file": "12-methodology.png",
+      "route": "/methodology",
+      "width_px": 2880,
+      "height_px": 2000,
+      "note": "Tampilan atas metodologi dan isi protokol yang sudah dimuat."
+    },
+    {
+      "file": "13-mobile-responsive.png",
+      "route": "/research#performa",
+      "width_px": 708,
+      "height_px": 1350,
+      "note": "Tampilan mobile 390 × 844 CSS px dengan panel performa dan tabel yang dapat digeser."
+    }
+  ],
+  "prediction_demo": {
+    "http_status": 200,
+    "processing_time_ms": 285.84319999208674,
+    "warnings": [],
+    "results": [
+      {
+        "model_id": "tfidf_lr",
+        "predicted_class": "Fast",
+        "probabilities": [
+          {
+            "class_id": 0,
+            "class_name": "Fast",
+            "probability": 0.594471732405802
+          },
+          {
+            "class_id": 1,
+            "class_name": "Medium",
+            "probability": 0.21592339731210658
+          },
+          {
+            "class_id": 2,
+            "class_name": "Slow",
+            "probability": 0.18960487028209136
+          }
+        ],
+        "inference_time_ms": 7.7071999839972705,
+        "initialization_time_ms": null,
+        "deployment_seed": null
+      },
+      {
+        "model_id": "bilstm",
+        "predicted_class": "Fast",
+        "probabilities": [
+          {
+            "class_id": 0,
+            "class_name": "Fast",
+            "probability": 0.8083123564720154
+          },
+          {
+            "class_id": 1,
+            "class_name": "Medium",
+            "probability": 0.172110453248024
+          },
+          {
+            "class_id": 2,
+            "class_name": "Slow",
+            "probability": 0.019577233120799065
+          }
+        ],
+        "inference_time_ms": 7.406900025671348,
+        "initialization_time_ms": null,
+        "deployment_seed": 42
+      },
+      {
+        "model_id": "indobert",
+        "predicted_class": "Fast",
+        "probabilities": [
+          {
+            "class_id": 0,
+            "class_name": "Fast",
+            "probability": 0.958425760269165
+          },
+          {
+            "class_id": 1,
+            "class_name": "Medium",
+            "probability": 0.040359728038311005
+          },
+          {
+            "class_id": 2,
+            "class_name": "Slow",
+            "probability": 0.0012144828215241432
+          }
+        ],
+        "inference_time_ms": 265.4030999983661,
+        "initialization_time_ms": null,
+        "deployment_seed": 42
+      }
+    ]
+  },
+  "model_disagreement": {
+    "demo_case": 1,
+    "http_status": 200,
+    "processing_time_ms": 196.9239999889396,
+    "warnings": [
+      "MODEL_DISAGREEMENT"
+    ],
+    "results": [
+      {
+        "model_id": "tfidf_lr",
+        "predicted_class": "Medium",
+        "probabilities": [
+          {
+            "class_id": 0,
+            "class_name": "Fast",
+            "probability": 0.2712479479905601
+          },
+          {
+            "class_id": 1,
+            "class_name": "Medium",
+            "probability": 0.46193113288993104
+          },
+          {
+            "class_id": 2,
+            "class_name": "Slow",
+            "probability": 0.26682091911950884
+          }
+        ],
+        "inference_time_ms": 3.186299989465624,
+        "initialization_time_ms": null,
+        "deployment_seed": null
+      },
+      {
+        "model_id": "bilstm",
+        "predicted_class": "Medium",
+        "probabilities": [
+          {
+            "class_id": 0,
+            "class_name": "Fast",
+            "probability": 0.1527181714773178
+          },
+          {
+            "class_id": 1,
+            "class_name": "Medium",
+            "probability": 0.4336453676223755
+          },
+          {
+            "class_id": 2,
+            "class_name": "Slow",
+            "probability": 0.41363638639450073
+          }
+        ],
+        "inference_time_ms": 2.6388000114820898,
+        "initialization_time_ms": null,
+        "deployment_seed": 42
+      },
+      {
+        "model_id": "indobert",
+        "predicted_class": "Fast",
+        "probabilities": [
+          {
+            "class_id": 0,
+            "class_name": "Fast",
+            "probability": 0.7315828800201416
+          },
+          {
+            "class_id": 1,
+            "class_name": "Medium",
+            "probability": 0.26479074358940125
+          },
+          {
+            "class_id": 2,
+            "class_name": "Slow",
+            "probability": 0.0036263049114495516
+          }
+        ],
+        "inference_time_ms": 175.57890000171028,
+        "initialization_time_ms": null,
+        "deployment_seed": 42
+      }
+    ]
+  },
+  "research_sources": {
+    "overview": {
+      "split": "dataset",
+      "scope": null,
+      "source": [
+        "CookTime_Dataset_v1.0.zip :: research_config.json",
+        "CookTime_Dataset_v1.0.zip :: split_manifest.csv"
+      ]
+    },
+    "performance": {
+      "split": "held_out_test",
+      "scope": "all",
+      "source": [
+        "CookTime_Final_Research_Results.zip :: final_testing/final_test_summary.csv",
+        "CookTime_Final_Research_Results.zip :: final_testing/baseline_test_results.csv",
+        "CookTime_Final_Research_Results.zip :: final_testing/final_metrics_per_seed.csv"
+      ]
+    },
+    "per-class": {
+      "split": "held_out_test",
+      "scope": "all",
+      "source": [
+        "CookTime_Final_Research_Results.zip :: final_testing/statistical_analysis/per_class_summary.csv"
+      ]
+    },
+    "confusion-matrices": {
+      "split": "held_out_test",
+      "scope": "all",
+      "source": [
+        "CookTime_Final_Research_Results.zip :: final_testing/statistical_analysis/confusion_matrix_analysis.csv"
+      ]
+    },
+    "ablation": {
+      "split": "held_out_test",
+      "scope": "all",
+      "source": [
+        "CookTime_Final_Research_Results.zip :: final_testing/final_test_summary.csv"
+      ]
+    },
+    "temporal": {
+      "split": "held_out_test",
+      "scope": null,
+      "source": [
+        "CookTime_Final_Research_Results.zip :: final_testing/statistical_analysis/temporal_subset_summary.csv",
+        "CookTime_Final_Research_Results.zip :: final_testing/statistical_analysis/temporal_differences.csv"
+      ]
+    },
+    "prediction-flips": {
+      "split": "held_out_test",
+      "scope": null,
+      "source": [
+        "CookTime_Final_Research_Results.zip :: final_testing/statistical_analysis/prediction_flip_summary.csv"
+      ]
+    },
+    "bootstrap": {
+      "split": "held_out_test",
+      "scope": null,
+      "source": [
+        "CookTime_Final_Research_Results.zip :: final_testing/statistical_analysis/paired_group_bootstrap_results.csv"
+      ]
+    },
+    "ordinal-errors": {
+      "split": "held_out_test",
+      "scope": "all",
+      "source": [
+        "CookTime_Final_Research_Results.zip :: final_testing/statistical_analysis/ordinal_error_summary.csv"
+      ]
+    },
+    "efficiency": {
+      "split": "benchmark",
+      "scope": "all",
+      "source": [
+        "CookTime_Final_Research_Results.zip :: final_testing/statistical_analysis/computational_efficiency.csv",
+        "CookTime_Final_Research_Results.zip :: final_testing/statistical_analysis/tfidf_efficiency.csv"
+      ]
+    },
+    "methodology": {
+      "source": [
+        "CookTime_Dataset_v1.0.zip :: research_config.json",
+        "CookTime_Dataset_v1.0.zip :: split_manifest.csv",
+        "CookTime_Final_Research_Results.zip :: final_testing/locked_protocol.json",
+        "CookTime_Final_Research_Results.zip :: final_testing/environment_info.json",
+        "Data Engineer Dataset.ipynb",
+        "CookTime_Experimental_Design.ipynb"
+      ],
+      "split": null,
+      "scope": null,
+      "sample_count": null,
+      "aggregation_method": null,
+      "metric_units": {
+        "confidence_level": "fraction",
+        "iterations": "iterations"
+      }
+    }
+  },
+  "responsive": [
+    {
+      "width_css_px": 360,
+      "height_css_px": 800,
+      "route": "/",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 360,
+      "height_css_px": 800,
+      "route": "/analyze",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 360,
+      "height_css_px": 800,
+      "route": "/research",
+      "overflow_css_px": 0,
+      "efficiency_tables": [
+        {
+          "label": "cuda · Tesla T4",
+          "scrolling_css_px": 796,
+          "whitespace": "nowrap",
+          "max_row_height_css_px": 40.65625
+        },
+        {
+          "label": "CPU · x86_64",
+          "scrolling_css_px": 778,
+          "whitespace": "nowrap",
+          "max_row_height_css_px": 40.65625
+        }
+      ]
+    },
+    {
+      "width_css_px": 360,
+      "height_css_px": 800,
+      "route": "/methodology",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 390,
+      "height_css_px": 844,
+      "route": "/",
+      "overflow_css_px": 0,
+      "escape_closes_menu_and_restores_focus": true
+    },
+    {
+      "width_css_px": 390,
+      "height_css_px": 844,
+      "route": "/analyze",
+      "overflow_css_px": 0,
+      "model_select_height_css_px": 44
+    },
+    {
+      "width_css_px": 390,
+      "height_css_px": 844,
+      "route": "/research",
+      "overflow_css_px": 0,
+      "efficiency_tables": [
+        {
+          "label": "cuda · Tesla T4",
+          "scrolling_css_px": 856,
+          "whitespace": "nowrap",
+          "max_row_height_css_px": 40.65625
+        },
+        {
+          "label": "CPU · x86_64",
+          "scrolling_css_px": 838,
+          "whitespace": "nowrap",
+          "max_row_height_css_px": 40.65625
+        }
+      ]
+    },
+    {
+      "width_css_px": 390,
+      "height_css_px": 844,
+      "route": "/methodology",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 768,
+      "height_css_px": 1024,
+      "route": "/",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 768,
+      "height_css_px": 1024,
+      "route": "/analyze",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 768,
+      "height_css_px": 1024,
+      "route": "/research",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 768,
+      "height_css_px": 1024,
+      "route": "/methodology",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 1024,
+      "height_css_px": 768,
+      "route": "/",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 1024,
+      "height_css_px": 768,
+      "route": "/analyze",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 1024,
+      "height_css_px": 768,
+      "route": "/research",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 1024,
+      "height_css_px": 768,
+      "route": "/methodology",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 1440,
+      "height_css_px": 900,
+      "route": "/",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 1440,
+      "height_css_px": 900,
+      "route": "/analyze",
+      "overflow_css_px": 0,
+      "model_select_height_css_px": 44
+    },
+    {
+      "width_css_px": 1440,
+      "height_css_px": 900,
+      "route": "/research",
+      "overflow_css_px": 0,
+      "efficiency_tables": [
+        {
+          "label": "cuda · Tesla T4",
+          "scrolling_css_px": 248,
+          "whitespace": "nowrap",
+          "max_row_height_css_px": 40.65625
+        },
+        {
+          "label": "CPU · x86_64",
+          "scrolling_css_px": 230,
+          "whitespace": "nowrap",
+          "max_row_height_css_px": 40.65625
+        }
+      ]
+    },
+    {
+      "width_css_px": 1440,
+      "height_css_px": 900,
+      "route": "/methodology",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 1920,
+      "height_css_px": 1080,
+      "route": "/",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 1920,
+      "height_css_px": 1080,
+      "route": "/analyze",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 1920,
+      "height_css_px": 1080,
+      "route": "/research",
+      "overflow_css_px": 0
+    },
+    {
+      "width_css_px": 1920,
+      "height_css_px": 1080,
+      "route": "/methodology",
+      "overflow_css_px": 0
+    }
+  ],
+  "accessibility": {
+    "landing_heading": "Kenali Durasi Memasak.",
+    "skip_link_and_focus_visible": true,
+    "focus_outline": {
+      "type": "solid",
+      "width": "3px"
+    },
+    "axe": [
+      {
+        "route": "/",
+        "violations": []
+      },
+      {
+        "route": "/analyze",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "targets": [
+              [
+                ".eyebrow"
+              ],
+              [
+                ".lede"
+              ],
+              [
+                ".text-button"
+              ],
+              [
+                "label[for=\"recipe_name\"]"
+              ],
+              [
+                "label[for=\"ingredients\"]"
+              ],
+              [
+                "label[for=\"instructions\"]"
+              ],
+              [
+                "label[for=\"model\"]"
+              ],
+              [
+                "button[type=\"submit\"]"
+              ],
+              [
+                ".outline"
+              ],
+              [
+                ".empty-result > p"
+              ],
+              [
+                ".limitation"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "route": "/research",
+        "violations": []
+      },
+      {
+        "route": "/methodology",
+        "violations": []
+      }
+    ]
+  },
+  "console_errors": [
+    {
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:5173/favicon.ico"
+    }
+  ],
+  "uncaught_page_errors": []
+}

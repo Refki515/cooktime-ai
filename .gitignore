@@ -1,0 +1,69 @@
+# JavaScript
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+playwright-report/
+playwright/.cache/
+test-results/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Private research assets
+/artifacts/
+/research_data/private/
+**/data/raw/
+CookTime_*.zip
+CookTime-*.zip
+outputs/*.zip
+CookTime_Experimental_Design.ipynb
+Data Engineer Dataset.ipynb
+train.csv
+validation.csv
+test.csv
+recipe_metadata.csv
+split_manifest.csv
+temporal_annotations.csv
+near_duplicate_pairs.csv
+*test_predictions.csv
+validation_predictions.csv
+*error_cases.csv
+qualitative_error_review.csv
+ai_annotation_audit.csv
+
+# Model files
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+pytorch_model*.bin
+
+# Local temporary output
+/work/
+tmp/
+temp/
+*.tmp
+*.log

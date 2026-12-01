@@ -1,0 +1,26 @@
+01-landing-page.png 2880×2000
+02-recipe-analyzer.png 2880×2000
+03-tiga-prediksi-model.png 1136×1824
+04-model-disagreement.png 1136×1990
+05-dashboard-penelitian.png 2880×2000
+06-perbandingan-performa.png 1966×1158
+07-confusion-matrix.png 964×1338
+08-ablation-study.png 964×1546
+09-temporal-robustness.png 964×1830
+10-bootstrap-intervals.png 1966×2824
+11-computational-efficiency.png 1966×1452
+12-methodology.png 2880×2000
+locator.evaluate: Error: strict mode violation: locator('section[aria-labelledby="efisiensi"] .research-table-scroll') resolved to 2 elements:
+    1) <div tabindex="0" role="region" aria-label="cuda · Tesla T4" class="research-table-scroll">…</div> aka getByRole('region', { name: 'cuda · Tesla T4' })
+    2) <div tabindex="0" role="region" aria-label="CPU · x86_64" class="research-table-scroll">…</div> aka getByRole('region', { name: 'CPU · x86_64' })
+
+Call log:
+  - waiting for locator('section[aria-labelledby="efisiensi"] .research-table-scroll')
+
+    at responsive (<workspace>\work\research-handover\publication.cjs:112:105)
+    at async main (<workspace>\work\research-handover\publication.cjs:195:21) {
+  log: [
+    `  - waiting for locator('section[aria-labelledby="efisiensi"] .research-table-scroll')`
+  ]
+}
+EXIT_CODE=1

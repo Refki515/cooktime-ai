@@ -1,0 +1,9 @@
+{
+  "startup_observed_ms": 1924.798499996541,
+  "health": {
+    "status": "ok",
+    "service": "CookTime AI",
+    "api_version": "v1",
+    "device": "cpu"
+  }
+}

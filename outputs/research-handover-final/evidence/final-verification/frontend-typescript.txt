@@ -1,0 +1,5 @@
+
+> cooktime-ai@1.0.0 typecheck
+> tsc --noEmit
+
+EXIT_CODE=0
